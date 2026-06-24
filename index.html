@@ -141,35 +141,32 @@
     <div class="bg-shader"></div>
 
     <!-- Login Wall -->
-    <section id="login-wall" class="fixed inset-0 z-[100] flex flex-col justify-between p-6 bg-surface-lowest">
-        <div class="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full space-y-8">
-            <div class="text-center space-y-2">
-                <div class="inline-flex p-3 rounded-full bg-primary/5 border border-primary/20 text-primary-fixed-dim">
-                    <span class="material-symbols-outlined text-3xl">lock</span>
+    <section id="login-wall" class="fixed inset-0 z-[100] flex flex-col justify-between p-4 bg-surface-lowest overflow-y-auto">
+        <div class="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full space-y-5">
+            <div class="text-center space-y-1.5">
+                <div class="inline-flex p-2 rounded-full bg-primary/5 border border-primary/20 text-primary-fixed-dim">
+                    <span class="material-symbols-outlined text-2xl">lock</span>
                 </div>
-                <h1 class="font-headline-lg-mobile text-xl font-bold uppercase tracking-wider text-primary-fixed-dim">
-                    NEURAL VAULT</h1>
-                <p class="font-data-mono text-[10px] text-on-surface-variant/40">SECURE CRYPTOGRAPHIC INTERACTION
-                    INTERFACE</p>
+                <h1 class="font-headline-lg-mobile text-base font-bold uppercase tracking-wider text-primary-fixed-dim">NEURAL VAULT</h1>
+                <p class="font-data-mono text-[8px] text-on-surface-variant/40">SECURE CRYPTOGRAPHIC INTERACTION INTERFACE</p>
             </div>
 
             <!-- Passcode Input -->
-            <div class="glass-panel p-6 rounded-2xl space-y-4 neon-border-pulse">
-                <div class="space-y-1.5">
-                    <label class="font-data-mono text-[9px] text-primary/60 uppercase tracking-widest block">Access
-                        Passcode</label>
+            <div class="glass-panel p-4 rounded-xl space-y-3 neon-border-pulse">
+                <div class="space-y-1">
+                    <label class="font-data-mono text-[8px] text-primary/60 uppercase tracking-widest block">Access Passcode</label>
                     <input type="password" id="passcode-input" placeholder="ENTER ACCESS CODE"
-                        class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-xl px-4 py-3.5 text-center font-data-mono text-xs text-primary-fixed-dim focus:outline-none focus:border-primary/60 placeholder:text-on-surface-variant/20 tracking-[0.2em]" />
+                        class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-lg px-3 py-2.5 text-center font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60 placeholder:text-on-surface-variant/20 tracking-[0.15em]" />
                 </div>
                 <button onclick="handleLogin()"
-                    class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 font-data-mono text-xs font-bold py-3.5 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-base">vpn_key</span>
+                    class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 font-data-mono text-[11px] font-bold py-2.5 rounded-lg transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">vpn_key</span>
                     Decrypt Vault
                 </button>
             </div>
 
             <!-- Terminal console output for loader logs -->
-            <div class="bg-surface-container-lowest/40 border border-white/5 rounded-xl p-3.5 font-data-mono text-[9px] leading-relaxed max-h-[100px] overflow-y-auto hide-scrollbar"
+            <div class="bg-surface-container-lowest/40 border border-white/5 rounded-lg p-2.5 font-data-mono text-[8px] leading-relaxed max-h-[80px] overflow-y-auto hide-scrollbar"
                 id="login-logs">
                 <div>&gt; SYSTEM STATE: STANDBY</div>
                 <div>&gt; DECRYPTION MODULE: READY (AES-256)</div>
@@ -178,8 +175,8 @@
             <!-- iOS Menu auto-login hint -->
             <div id="ios-menu-hint" class="hidden text-center">
                 <button onclick="handleLogin()"
-                    class="w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 active:scale-95 font-data-mono text-xs font-bold py-3 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-base">phone_iphone</span>
+                    class="w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 active:scale-95 font-data-mono text-[10px] font-bold py-2 rounded-lg transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-xs">phone_iphone</span>
                     Kích hoạt bằng Key thiết bị
                 </button>
             </div>
@@ -192,71 +189,67 @@
     <!-- Main Workspace App (Hidden until Auth) -->
     <div id="main-app" class="hidden min-h-screen flex flex-col justify-between">
         <!-- Top Navbar -->
-        <header class="sticky top-0 z-50 bg-surface-dim/80 backdrop-blur-lg border-b border-primary/10 px-4 py-3">
+        <header class="sticky top-0 z-50 bg-surface-dim/80 backdrop-blur-lg border-b border-primary/10 px-3 py-2">
             <div class="flex justify-between items-center max-w-lg mx-auto">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary-fixed-dim text-lg">shield</span>
+                <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-base">shield</span>
                     <span
-                        class="font-headline-lg-mobile text-sm font-bold text-primary-fixed-dim tracking-wider">NEURAL_OS</span>
+                        class="font-headline-lg-mobile text-xs font-bold text-primary-fixed-dim tracking-wider">NEURAL_OS</span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/5 border border-primary/15 text-[8px] font-bold font-data-mono"
+                <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/5 border border-primary/15 text-[7px] font-bold font-data-mono"
                         id="role-badge">
                         ROLE: UNKNOWN
                     </div>
                     <button onclick="handleLogout()"
-                        class="p-1.5 rounded-lg bg-white/5 border border-white/10 active:scale-90 transition-all text-on-surface-variant">
-                        <span class="material-symbols-outlined text-sm block">logout</span>
+                        class="p-1 rounded-lg bg-white/5 border border-white/10 active:scale-90 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined text-xs block">logout</span>
                     </button>
                 </div>
             </div>
         </header>
 
         <!-- Dynamic Mobile Navigation Tabs -->
-        <nav class="bg-surface-container-low/40 border-b border-primary/5 sticky top-[53px] z-40 px-4">
-            <div
-                class="flex justify-around max-w-lg mx-auto font-data-mono text-[10px] uppercase font-bold tracking-wider">
+        <nav class="bg-surface-container-low/40 border-b border-primary/5 sticky top-[41px] z-40 px-3">
+            <div class="flex justify-around max-w-lg mx-auto font-data-mono text-[9px] uppercase font-bold tracking-wider">
                 <button id="nav-claim" onclick="switchTab('claim')"
-                    class="py-3 px-2 border-b-2 border-primary-fixed-dim text-primary-fixed-dim flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-xs">local_activity</span> Lấy Acc
+                    class="py-2 px-1 border-b-2 border-primary-fixed-dim text-primary-fixed-dim flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[10px]">local_activity</span> Lấy Acc
                 </button>
                 <button id="nav-filter" onclick="switchTab('filter')"
-                    class="py-3 px-2 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-xs">filter_alt</span> Lọc File
+                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[10px]">filter_alt</span> Lọc File
                 </button>
                 <button id="nav-admin" onclick="switchTab('admin')"
-                    class="py-3 px-2 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-xs">admin_panel_settings</span> Admin
+                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[10px]">admin_panel_settings</span> Admin
                 </button>
                 <button id="nav-profile" onclick="switchTab('profile')"
-                    class="py-3 px-2 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-xs">account_circle</span> Hồ Sơ
+                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[10px]">account_circle</span> Hồ Sơ
                 </button>
             </div>
         </nav>
 
         <!-- Main Body Scroll Content -->
-        <main class="flex-1 p-4 max-w-lg mx-auto w-full space-y-6 overflow-y-auto">
+        <main class="flex-1 p-3 max-w-lg mx-auto w-full space-y-4 overflow-y-auto">
 
             <!-- TAB 1: CLAIM ACCOUNTS (Lấy Acc) -->
-            <section id="tab-claim-section" class="space-y-6">
+            <section id="tab-claim-section" class="space-y-4">
                 <!-- Limits / Cooldowns Card -->
-                <div class="glass-panel p-4 rounded-xl border border-primary/10 space-y-3">
-                    <div
-                        class="flex items-center gap-1.5 font-data-mono text-[10px] text-primary/60 uppercase tracking-widest">
-                        <span class="material-symbols-outlined text-xs">query_stats</span>
+                <div class="glass-panel p-3 rounded-xl border border-primary/10 space-y-2">
+                    <div class="flex items-center gap-1.5 font-data-mono text-[9px] text-primary/60 uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-[10px]">query_stats</span>
                         <span>Hạn mức sử dụng hôm nay</span>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 text-center">
-                        <div class="bg-surface-container-lowest/30 p-2.5 rounded border border-white/5 space-y-1">
-                            <span class="block text-[8px] text-on-surface-variant/40 font-data-mono">ACC ĐÃ NHẬN</span>
-                            <span class="text-lg font-bold text-primary-fixed-dim font-data-mono" id="claim-used">0 /
-                                0</span>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5 space-y-0.5">
+                            <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">ACC ĐÃ NHẬN</span>
+                            <span class="text-base font-bold text-primary-fixed-dim font-data-mono" id="claim-used">0 / 0</span>
                         </div>
-                        <div class="bg-surface-container-lowest/30 p-2.5 rounded border border-white/5 space-y-1">
-                            <span class="block text-[8px] text-on-surface-variant/40 font-data-mono">COOLDOWN</span>
-                            <span class="text-sm font-bold font-data-mono flex items-center justify-center gap-1 h-full"
-                                id="claim-cooldown">
+                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5 space-y-0.5">
+                            <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">COOLDOWN</span>
+                            <span class="text-xs font-bold font-data-mono flex items-center justify-center gap-1 h-full" id="claim-cooldown">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> READY
                             </span>
                         </div>
@@ -264,12 +257,11 @@
                 </div>
 
                 <!-- Claim Request Controller -->
-                <div class="glass-panel p-5 rounded-2xl space-y-5">
+                <div class="glass-panel p-4 rounded-xl space-y-4">
                     <div class="space-y-1">
-                        <label class="font-data-mono text-[9px] text-primary/60 uppercase block">Số lượng cần
-                            lấy</label>
+                        <label class="font-data-mono text-[8px] text-primary/60 uppercase block">Số lượng cần lấy</label>
                         <select id="claim-qty"
-                            class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-xl px-4 py-3 font-data-mono text-xs text-primary-fixed-dim focus:outline-none focus:border-primary/60">
+                            class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-lg px-3 py-2.5 font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60">
                             <option value="1">Lấy 1 tài khoản</option>
                             <option value="2">Lấy 2 tài khoản</option>
                             <option value="3">Lấy 3 tài khoản</option>
@@ -278,31 +270,29 @@
                         </select>
                     </div>
 
-                    <div class="space-y-3 pt-2">
+                    <div class="space-y-2 pt-1">
                         <!-- Button 1: Claim Random -->
                         <button onclick="triggerClaim('random')"
-                            class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 py-4 px-4 rounded-xl transition-all font-data-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-                            <span class="material-symbols-outlined text-base">shuffle</span>
+                            class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 py-3 px-3 rounded-lg transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-sm">shuffle</span>
                             Lấy Acc Ngẫu Nhiên
                         </button>
 
                         <!-- Button 2: Claim High Rank (Only visible/active for Tier 3 & Admin) -->
                         <button id="btn-claim-high" onclick="triggerClaim('high')"
-                            class="w-full hidden bg-rose-500/10 border border-rose-500/30 text-rose-400 active:scale-95 py-4 px-4 rounded-xl transition-all font-data-mono text-xs font-bold uppercase tracking-wider items-center justify-center gap-2">
-                            <span class="material-symbols-outlined text-base">military_tech</span>
+                            class="w-full hidden bg-rose-500/10 border border-rose-500/30 text-rose-400 active:scale-95 py-3 px-3 rounded-lg transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-sm">military_tech</span>
                             Lấy Acc Rank Cao (7 Ngày/Lần)
                         </button>
                     </div>
                 </div>
 
                 <!-- Claims list output -->
-                <div class="space-y-4">
-                    <h4 class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest px-1">Tài khoản vừa
-                        nhận</h4>
-                    <div id="claim-results" class="space-y-4">
+                <div class="space-y-3">
+                    <h4 class="font-data-mono text-[9px] text-primary/60 uppercase tracking-widest px-1">Tài khoản vừa nhận</h4>
+                    <div id="claim-results" class="space-y-3">
                         <!-- Claimed account cards will go here -->
-                        <div
-                            class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-xs py-10">
+                        <div class="glass-panel p-4 rounded-xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-[10px] py-8">
                             Chưa có tài khoản nào được lấy trong phiên này.
                         </div>
                     </div>
@@ -537,14 +527,17 @@
                         <span class="font-data-mono text-[8px] text-primary/40 uppercase tracking-widest block">Hướng
                             dẫn phân cấp Key</span>
                         <div class="grid grid-cols-1 gap-1 font-data-mono text-[9px]">
-                            <div class="flex items-center gap-2 text-cyan-400">
-                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Key chứa "day" → Cấp 1
+                            <div class="flex items-center gap-2 text-rose-300">
+                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Key chứa "year" → ADMIN
+                            </div>
+                            <div class="flex items-center gap-2 text-rose-400">
+                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Key chứa "month" → Cấp 3
                             </div>
                             <div class="flex items-center gap-2 text-purple-400">
                                 <span class="w-2 h-2 rounded-full bg-purple-400"></span> Key chứa "week" → Cấp 2
                             </div>
-                            <div class="flex items-center gap-2 text-rose-400">
-                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Key chứa "month" → Cấp 3
+                            <div class="flex items-center gap-2 text-cyan-400">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Key chứa "day" → Cấp 1
                             </div>
                         </div>
                     </div>
@@ -687,19 +680,21 @@
             }
         }
 
-        // Phát hiện phân cấp từ key: "day" = Cấp 1, "week" = Cấp 2, "month" = Cấp 3
+        // Phát hiện phân cấp từ key: "day" = Cấp 1, "week" = Cấp 2, "month" = Cấp 3, "year" = ADMIN
         function detectKeyLevel(keyStr) {
             if (!keyStr) return 1;
             const lowerKey = keyStr.toLowerCase();
-            if (lowerKey.includes('month')) return 3;  // Cấp 3 - cao nhất
+            if (lowerKey.includes('year')) return 99;   // ADMIN
+            if (lowerKey.includes('month')) return 3;   // Cấp 3
             if (lowerKey.includes('week')) return 2;    // Cấp 2
-            if (lowerKey.includes('day')) return 1;      // Cấp 1 - thấp nhất
+            if (lowerKey.includes('day')) return 1;     // Cấp 1
             return 1; // Mặc định cấp 1 nếu không khớp
         }
 
         // Lấy nhãn phân cấp từ level number
         function getKeyLevelLabel(level) {
             switch (level) {
+                case 99: return 'ADMIN';
                 case 3: return 'CẤP 3';
                 case 2: return 'CẤP 2';
                 case 1: return 'CẤP 1';
@@ -710,6 +705,7 @@
         // Map key level to TIER role
         function keyLevelToTierRole(level) {
             switch (level) {
+                case 99: return 'ADMIN';
                 case 3: return 'TIER3';
                 case 2: return 'TIER2';
                 case 1: return 'TIER1';
@@ -743,7 +739,10 @@
 
             const tierBadge = document.getElementById('profile-tier-badge');
             const level = deviceProfile.keyLevel;
-            if (level === 3) {
+            if (level === 99) {
+                tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 text-rose-300';
+                tierBadge.innerText = 'ADMIN';
+            } else if (level === 3) {
                 tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/10 border border-rose-500/20 text-rose-400';
                 tierBadge.innerText = 'CẤP 3';
             } else if (level === 2) {
@@ -1186,7 +1185,12 @@
             const decT2Pass = decrypt(vaultData.t2_pass_enc, pAdmin);
             const decT3Pass = decrypt(vaultData.t3_pass_enc, pAdmin);
 
-            if (userRole === 'TIER3') {
+            if (userRole === 'ADMIN') {
+                database.t3 = decrypt(vaultData.t3_accounts_enc, decT3Pass) || [];
+                database.t2 = decrypt(vaultData.t2_accounts_enc, decT2Pass) || [];
+                database.t1 = decrypt(vaultData.t1_accounts_enc, decT1Pass) || [];
+                addLoginLog('KEY LEVEL ADMIN (YEAR) - FULL ADMIN ACCESS UNLOCKED.', 'text-rose-300');
+            } else if (userRole === 'TIER3') {
                 database.t3 = decrypt(vaultData.t3_accounts_enc, decT3Pass) || [];
                 database.t2 = decrypt(vaultData.t2_accounts_enc, decT2Pass) || [];
                 database.t1 = decrypt(vaultData.t1_accounts_enc, decT1Pass) || [];
@@ -1213,13 +1217,11 @@
         // Initialize UI settings per role
         function initializeDashboardViews() {
             // Nếu đến từ iOS Menu (More tab) và key có sẵn, ghi đè role theo key
-            // Admin giữ nguyên (passcode admin123 luôn là ADMIN)
-            if (deviceProfile.fromMenu && userRole !== 'ADMIN') {
+            // Admin giữ nguyên (passcode admin123 luôn là ADMIN), key "year" cũng là ADMIN
+            if (deviceProfile.fromMenu) {
                 const keyTier = keyLevelToTierRole(deviceProfile.keyLevel);
-                // Chỉ ghi đè nếu người dùng chưa có role cao hơn từ passcode
-                if (userRole === 'TIER1') {
-                    userRole = keyTier;
-                }
+                // Ghi đè role từ key (kể cả ADMIN từ "year")
+                userRole = keyTier;
             }
 
             roleBadge.textContent = `ROLE: ${userRole}`;
