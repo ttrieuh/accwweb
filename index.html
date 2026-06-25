@@ -778,13 +778,20 @@
 
             const cachedPass = sessionStorage.getItem('neural_vault_auth');
             if (cachedPass) {
-                passcodeInput.value = cachedPass;
-                // Prevent auto-login loop – clear cache on failure
-                try {
-                    handleLogin();
-                } catch (e) {
-                    sessionStorage.removeItem('neural_vault_auth');
-                    console.error('Auto-login failed:', e);
+                // Nếu có device key từ URL (iOS Menu), dùng key-based auth thay vì password auth
+                // Vì authenticatedByKey() dùng admin123 cứng để giải mã vault, còn cachedPass là device key
+                if (deviceProfile.fromMenu && deviceProfile.key) {
+                    addLoginLog('AUTO-AUTH VIA DEVICE KEY (SESSION RESTORE)...', 'text-cyan-400');
+                    authenticatedByKey();
+                } else {
+                    passcodeInput.value = cachedPass;
+                    // Prevent auto-login loop – clear cache on failure
+                    try {
+                        handleLogin();
+                    } catch (e) {
+                        sessionStorage.removeItem('neural_vault_auth');
+                        console.error('Auto-login failed:', e);
+                    }
                 }
             }
         });
