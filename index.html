@@ -902,15 +902,10 @@
             // Khi click vao dropzone, an webview de file picker iOS hien thi binh thuong
             filterDropzone.addEventListener('click', () => {
                 if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.menuControl) {
-                    // An webview (menu van mo), de file picker khong bi de
+                    // Bao iOS ha z-order webview de file picker hien tren
                     window.webkit.messageHandlers.menuControl.postMessage('hideForFilePicker');
-                    // Doi webview an xong roi moi mo file picker
-                    setTimeout(() => {
-                        filterFileInput.click();
-                    }, 200);
-                } else {
-                    filterFileInput.click();
                 }
+                filterFileInput.click();
             });
             filterFileInput.addEventListener('change', (e) => {
                 if (e.target.files.length > 0) {
