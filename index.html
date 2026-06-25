@@ -41,6 +41,10 @@
         }
     </script>
     <style>
+        :root {
+            --tab-count: 4;
+        }
+
         body {
             background-color: #0c1324;
             color: #dce1fb;
@@ -48,29 +52,109 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* Enhanced glass panel */
         .glass-panel {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 219, 233, 0.12);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 219, 233, 0.1);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03);
         }
 
+        .glass-panel-elevated {
+            background: rgba(20, 30, 52, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 219, 233, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        /* Tab indicator slider */
+        .tab-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #00dbe9, #00b8d4);
+            border-radius: 2px 2px 0 0;
+            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(0, 219, 233, 0.5), 0 0 4px rgba(0, 219, 233, 0.8);
+        }
+
+        /* Tab content transitions */
+        .tab-content {
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-content.entering {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .tab-content.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tab-content.leaving {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        /* Nav button hover glow */
+        .nav-btn {
+            position: relative;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-btn:hover:not(.nav-active) {
+            color: rgba(0, 219, 233, 0.7);
+        }
+
+        .nav-btn.nav-active {
+            color: #00dbe9;
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: rgba(0, 219, 233, 0.06);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-btn:active::after {
+            opacity: 1;
+        }
+
+        /* Pulse animation for borders */
         .neon-border-pulse {
             animation: borderPulse 3s infinite ease-in-out;
         }
 
         @keyframes borderPulse {
+            0%, 100% { border-color: rgba(0, 219, 233, 0.1); }
+            50% { border-color: rgba(0, 219, 233, 0.3); }
+        }
 
-            0%,
-            100% {
-                border-color: rgba(0, 219, 233, 0.12);
+        /* Card enter animation */
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
             }
-
-            50% {
-                border-color: rgba(0, 219, 233, 0.35);
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
             }
         }
 
+        .card-enter {
+            animation: cardSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom slider */
         .custom-slider {
             -webkit-appearance: none;
             width: 100%;
@@ -91,6 +175,7 @@
             border: 2px solid #0c1324;
         }
 
+        /* Background ambient */
         .bg-shader {
             position: fixed;
             top: 0;
@@ -98,41 +183,80 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: radial-gradient(circle at 50% 50%, #151b2d 0%, #0c1324 100%);
+            background:
+                radial-gradient(ellipse at 20% 0%, rgba(0, 219, 233, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(0, 180, 210, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #151b2d 0%, #0c1324 100%);
         }
 
+        /* Toast */
         .copied-toast {
-            animation: fadeUp 1.2s ease-out forwards;
+            animation: toastFadeUp 1.2s ease-out forwards;
         }
 
-        @keyframes fadeUp {
-            0% {
-                opacity: 0;
-                transform: translateY(10px) translateX(-50%);
-            }
-
-            20% {
-                opacity: 1;
-                transform: translateY(0) translateX(-50%);
-            }
-
-            80% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-10px) translateX(-50%);
-            }
+        @keyframes toastFadeUp {
+            0% { opacity: 0; transform: translateY(10px) translateX(-50%); }
+            15% { opacity: 1; transform: translateY(0) translateX(-50%); }
+            75% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-12px) translateX(-50%); }
         }
 
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
+        /* Hide scrollbar */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+
+        /* Ripple effect for buttons */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 219, 233, 0.15);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease-out, height 0.6s ease-out, opacity 0.6s ease-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ripple:active::before {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+            transition: width 0s, height 0s, opacity 0s;
+        }
+
+        /* Login wall glow */
+        .login-glow {
+            box-shadow: 0 0 40px rgba(0, 219, 233, 0.06), 0 0 80px rgba(0, 219, 233, 0.03);
+        }
+
+        /* Compact card grid refine */
+        .stat-cell {
+            transition: background 0.2s ease;
+        }
+
+        .stat-cell:hover {
+            background: rgba(0, 219, 233, 0.04);
+        }
+
+        /* Button press scale */
+        .btn-press {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-press:active {
+            transform: scale(0.97);
         }
     </style>
 </head>
@@ -141,32 +265,36 @@
     <div class="bg-shader"></div>
 
     <!-- Login Wall -->
-    <section id="login-wall" class="fixed inset-0 z-[100] flex flex-col justify-between p-4 bg-surface-lowest overflow-y-auto">
+    <section id="login-wall"
+        class="fixed inset-0 z-[100] flex flex-col justify-between p-4 bg-surface-lowest overflow-y-auto">
         <div class="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full space-y-5">
             <div class="text-center space-y-1.5">
-                <div class="inline-flex p-2 rounded-full bg-primary/5 border border-primary/20 text-primary-fixed-dim">
+                <div class="inline-flex p-2.5 rounded-2xl bg-primary/5 border border-primary/20 text-primary-fixed-dim login-glow">
                     <span class="material-symbols-outlined text-2xl">lock</span>
                 </div>
-                <h1 class="font-headline-lg-mobile text-base font-bold uppercase tracking-wider text-primary-fixed-dim">NEURAL VAULT</h1>
-                <p class="font-data-mono text-[8px] text-on-surface-variant/40">SECURE CRYPTOGRAPHIC INTERACTION INTERFACE</p>
+                <h1 class="font-headline-lg-mobile text-base font-bold uppercase tracking-wider text-primary-fixed-dim">
+                    NEURAL VAULT</h1>
+                <p class="font-data-mono text-[8px] text-on-surface-variant/40">SECURE CRYPTOGRAPHIC INTERACTION
+                    INTERFACE</p>
             </div>
 
             <!-- Passcode Input -->
-            <div class="glass-panel p-4 rounded-xl space-y-3 neon-border-pulse">
+            <div class="glass-panel p-4 rounded-2xl space-y-3 neon-border-pulse">
                 <div class="space-y-1">
-                    <label class="font-data-mono text-[8px] text-primary/60 uppercase tracking-widest block">Access Passcode</label>
+                    <label class="font-data-mono text-[8px] text-primary/60 uppercase tracking-widest block">Access
+                        Passcode</label>
                     <input type="password" id="passcode-input" placeholder="ENTER ACCESS CODE"
-                        class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-lg px-3 py-2.5 text-center font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60 placeholder:text-on-surface-variant/20 tracking-[0.15em]" />
+                        class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-xl px-3 py-2.5 text-center font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60 placeholder:text-on-surface-variant/20 tracking-[0.15em] transition-all duration-300" />
                 </div>
                 <button onclick="handleLogin()"
-                    class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 font-data-mono text-[11px] font-bold py-2.5 rounded-lg transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press font-data-mono text-[11px] font-bold py-2.5 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
                     <span class="material-symbols-outlined text-sm">vpn_key</span>
                     Decrypt Vault
                 </button>
             </div>
 
-            <!-- Terminal console output for loader logs -->
-            <div class="bg-surface-container-lowest/40 border border-white/5 rounded-lg p-2.5 font-data-mono text-[8px] leading-relaxed max-h-[80px] overflow-y-auto hide-scrollbar"
+            <!-- Terminal console output -->
+            <div class="bg-surface-container-lowest/40 border border-white/5 rounded-xl p-2.5 font-data-mono text-[8px] leading-relaxed max-h-[80px] overflow-y-auto hide-scrollbar"
                 id="login-logs">
                 <div>&gt; SYSTEM STATE: STANDBY</div>
                 <div>&gt; DECRYPTION MODULE: READY (AES-256)</div>
@@ -175,21 +303,21 @@
             <!-- iOS Menu auto-login hint -->
             <div id="ios-menu-hint" class="hidden text-center">
                 <button onclick="handleLogin()"
-                    class="w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 active:scale-95 font-data-mono text-[10px] font-bold py-2 rounded-lg transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    class="ripple w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 btn-press font-data-mono text-[10px] font-bold py-2.5 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
                     <span class="material-symbols-outlined text-xs">phone_iphone</span>
                     Kích hoạt bằng Key thiết bị
                 </button>
             </div>
         </div>
         <div class="text-center font-data-mono text-[8px] text-on-surface-variant/30">
-            NEURAL_OS v2.5.0 // MOBILE SECURE VAULT
+            NEURAL_OS v2.6.0 // MOBILE SECURE VAULT
         </div>
     </section>
 
-    <!-- Main Workspace App (Hidden until Auth) -->
+    <!-- Main Workspace App -->
     <div id="main-app" class="hidden min-h-screen flex flex-col justify-between">
         <!-- Top Navbar -->
-        <header class="sticky top-0 z-50 bg-surface-dim/80 backdrop-blur-lg border-b border-primary/10 px-3 py-2">
+        <header class="sticky top-0 z-50 bg-surface-dim/85 backdrop-blur-xl border-b border-primary/8 px-3 py-2">
             <div class="flex justify-between items-center max-w-lg mx-auto">
                 <div class="flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-primary-fixed-dim text-base">shield</span>
@@ -202,7 +330,7 @@
                         ROLE: UNKNOWN
                     </div>
                     <button onclick="handleLogout()"
-                        class="p-1 rounded-lg bg-white/5 border border-white/10 active:scale-90 transition-all text-on-surface-variant">
+                        class="p-1.5 rounded-xl bg-white/5 border border-white/10 btn-press text-on-surface-variant hover:text-primary-fixed-dim transition-colors">
                         <span class="material-symbols-outlined text-xs block">logout</span>
                     </button>
                 </div>
@@ -210,353 +338,350 @@
         </header>
 
         <!-- Dynamic Mobile Navigation Tabs -->
-        <nav class="bg-surface-container-low/40 border-b border-primary/5 sticky top-[41px] z-40 px-3">
-            <div class="flex justify-around max-w-lg mx-auto font-data-mono text-[9px] uppercase font-bold tracking-wider">
+        <nav class="bg-surface-container-low/30 backdrop-blur-md border-b border-primary/5 sticky top-[37px] z-40">
+            <div class="flex justify-around max-w-lg mx-auto font-data-mono text-[9px] uppercase font-bold tracking-wider relative"
+                id="tab-nav-container">
                 <button id="nav-claim" onclick="switchTab('claim')"
-                    class="py-2 px-1 border-b-2 border-primary-fixed-dim text-primary-fixed-dim flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[10px]">local_activity</span> Lấy Acc
+                    class="nav-btn nav-active py-2.5 px-1 flex items-center gap-1.5 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-[12px]">local_activity</span> Lấy Acc
                 </button>
                 <button id="nav-filter" onclick="switchTab('filter')"
-                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[10px]">filter_alt</span> Lọc File
+                    class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-[12px]">filter_alt</span> Lọc File
                 </button>
                 <button id="nav-admin" onclick="switchTab('admin')"
-                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[10px]">admin_panel_settings</span> Admin
+                    class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-[12px]">admin_panel_settings</span> Admin
                 </button>
                 <button id="nav-profile" onclick="switchTab('profile')"
-                    class="py-2 px-1 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[10px]">account_circle</span> Hồ Sơ
+                    class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
+                    <span class="material-symbols-outlined text-[12px]">account_circle</span> Hồ Sơ
                 </button>
+                <!-- Animated tab indicator -->
+                <div class="tab-indicator" id="tab-indicator" style="left: 0; width: 25%;"></div>
             </div>
         </nav>
 
         <!-- Main Body Scroll Content -->
-        <main class="flex-1 p-3 max-w-lg mx-auto w-full space-y-4 overflow-y-auto">
-
-            <!-- TAB 1: CLAIM ACCOUNTS (Lấy Acc) -->
-            <section id="tab-claim-section" class="space-y-4">
-                <!-- Limits / Cooldowns Card -->
-                <div class="glass-panel p-3 rounded-xl border border-primary/10 space-y-2">
-                    <div class="flex items-center gap-1.5 font-data-mono text-[9px] text-primary/60 uppercase tracking-widest">
-                        <span class="material-symbols-outlined text-[10px]">query_stats</span>
-                        <span>Hạn mức sử dụng hôm nay</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-center">
-                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5 space-y-0.5">
-                            <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">ACC ĐÃ NHẬN</span>
-                            <span class="text-base font-bold text-primary-fixed-dim font-data-mono" id="claim-used">0 / 0</span>
-                        </div>
-                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5 space-y-0.5">
-                            <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">COOLDOWN</span>
-                            <span class="text-xs font-bold font-data-mono flex items-center justify-center gap-1 h-full" id="claim-cooldown">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> READY
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Claim Request Controller -->
-                <div class="glass-panel p-4 rounded-xl space-y-4">
-                    <div class="space-y-1">
-                        <label class="font-data-mono text-[8px] text-primary/60 uppercase block">Số lượng cần lấy</label>
-                        <select id="claim-qty"
-                            class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-lg px-3 py-2.5 font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60">
-                            <option value="1">Lấy 1 tài khoản</option>
-                            <option value="2">Lấy 2 tài khoản</option>
-                            <option value="3">Lấy 3 tài khoản</option>
-                            <option value="5">Lấy 5 tài khoản</option>
-                            <option value="10">Lấy 10 tài khoản</option>
-                        </select>
-                    </div>
-
-                    <div class="space-y-2 pt-1">
-                        <!-- Button 1: Claim Random -->
-                        <button onclick="triggerClaim('random')"
-                            class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 py-3 px-3 rounded-lg transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
-                            <span class="material-symbols-outlined text-sm">shuffle</span>
-                            Lấy Acc Ngẫu Nhiên
-                        </button>
-
-                        <!-- Button 2: Claim High Rank (Only visible/active for Tier 3 & Admin) -->
-                        <button id="btn-claim-high" onclick="triggerClaim('high')"
-                            class="w-full hidden bg-rose-500/10 border border-rose-500/30 text-rose-400 active:scale-95 py-3 px-3 rounded-lg transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider items-center justify-center gap-1.5">
-                            <span class="material-symbols-outlined text-sm">military_tech</span>
-                            Lấy Acc Rank Cao (7 Ngày/Lần)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Claims list output -->
-                <div class="space-y-3">
-                    <h4 class="font-data-mono text-[9px] text-primary/60 uppercase tracking-widest px-1">Tài khoản vừa nhận</h4>
-                    <div id="claim-results" class="space-y-3">
-                        <!-- Claimed account cards will go here -->
-                        <div class="glass-panel p-4 rounded-xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-[10px] py-8">
-                            Chưa có tài khoản nào được lấy trong phiên này.
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TAB 2: LOCAL FILE FILTER (Lọc File) -->
-            <section id="tab-filter-section" class="hidden space-y-6">
-                <div class="glass-panel p-5 rounded-2xl space-y-4">
-                    <div
-                        class="flex items-center gap-1.5 font-data-mono text-[10px] text-primary/60 uppercase tracking-widest mb-1">
-                        <span class="material-symbols-outlined text-sm">upload_file</span>
-                        <span>Công cụ lọc tệp cục bộ (Local Filter)</span>
-                    </div>
-                    <p class="font-data-mono text-[9px] text-on-surface-variant/40 leading-relaxed">Pake hoặc thả tệp
-                        chứa log tài khoản vào đây để hệ thống thống kê tự động. Dữ liệu này chỉ chạy local trong trình
-                        duyệt của bạn và không lưu lên server.</p>
-
-                    <!-- Dropzone for Local Filter -->
-                    <div id="filter-dropzone"
-                        class="glass-panel border-dashed border-2 border-primary/20 hover:border-primary/50 transition-all rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer group space-y-3">
-                        <span
-                            class="material-symbols-outlined text-3xl text-primary/40 group-hover:text-primary-fixed-dim transition-transform">upload</span>
-                        <div class="text-center space-y-0.5">
-                            <p class="font-data-mono text-xs text-primary-fixed-dim font-bold tracking-wider">THẢ FILE
-                                LOGS HOẶC CHỌN TẠI ĐÂY</p>
-                            <p class="font-data-mono text-[9px] text-on-surface-variant/40">CHỈ NHẬN TẬP TIN DẠNG .TXT
-                            </p>
-                        </div>
-                        <input type="file" id="filter-file-input" multiple accept=".txt" class="hidden" />
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="font-data-mono text-[9px] text-primary/60 uppercase block">Hoặc dán trực tiếp
-                            chuỗi log:</label>
-                        <textarea id="filter-text"
-                            placeholder="Dán các dòng log định dạng FINAL = hoặc result = vào đây..."
-                            class="w-full h-32 bg-surface-container-lowest/40 border border-primary/15 rounded-xl p-3 font-data-mono text-[10px] text-primary-fixed-dim/90 focus:outline-none focus:border-primary/50"></textarea>
-                    </div>
-
-                    <button onclick="handleLocalFilter()"
-                        class="w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim active:scale-95 font-data-mono text-xs font-bold py-3.5 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
-                        <span class="material-symbols-outlined text-base">analytics</span>
-                        Phân Tích Dữ Liệu
-                    </button>
-                </div>
-
-                <!-- Analysis Stats Dashboard -->
-                <div id="filter-stats-panel"
-                    class="hidden glass-panel p-4 rounded-xl border border-primary/10 space-y-3">
-                    <span class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest block">KẾT QUẢ
-                        THỐNG KÊ SƠ BỘ</span>
-                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-data-mono text-primary-fixed-dim">
-                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5">
-                            <span class="block text-[8px] text-on-surface-variant/40">TỔNG ACC</span>
-                            <span class="font-bold text-sm" id="local-stat-total">0</span>
-                        </div>
-                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5">
-                            <span class="block text-[8px] text-on-surface-variant/40">TƯỚNG TRUNG BÌNH</span>
-                            <span class="font-bold text-sm" id="local-stat-champs">0</span>
-                        </div>
-                        <div class="bg-surface-container-lowest/30 p-2 rounded border border-white/5">
-                            <span class="block text-[8px] text-on-surface-variant/40">SKIN TRUNG BÌNH</span>
-                            <span class="font-bold text-sm" id="local-stat-skins">0</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Filter results output list -->
-                <div class="space-y-4">
-                    <div class="flex justify-between items-center px-1">
-                        <span class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest">Danh sách lọc
-                            được</span>
-                        <button onclick="downloadFilteredLocalTxt()" id="btn-download-filtered"
-                            class="hidden font-data-mono text-[9px] text-primary hover:underline flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[10px]">download</span> TẢI DANH SÁCH USER:PASS
-                        </button>
-                    </div>
-                    <div id="local-filter-results" class="space-y-4">
-                        <!-- Cards will render here -->
+        <main class="flex-1 p-3 max-w-lg mx-auto w-full overflow-y-auto">
+            <div id="tab-content-wrapper" class="relative">
+                <!-- TAB 1: CLAIM ACCOUNTS -->
+                <section id="tab-claim-section" class="tab-content active space-y-3">
+                    <!-- Limits / Cooldowns Card -->
+                    <div class="glass-panel p-3 rounded-2xl border border-primary/10 space-y-2">
                         <div
-                            class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-xs py-10">
-                            Chưa có dữ liệu nào được phân tích.
+                            class="flex items-center gap-1.5 font-data-mono text-[8px] text-primary/50 uppercase tracking-widest">
+                            <span class="material-symbols-outlined text-[11px]">query_stats</span>
+                            <span>Hạn mức sử dụng hôm nay</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="stat-cell bg-surface-container-lowest/30 p-2.5 rounded-xl border border-white/5 space-y-0.5">
+                                <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">ACC ĐÃ NHẬN</span>
+                                <span class="text-base font-bold text-primary-fixed-dim font-data-mono" id="claim-used">0 /
+                                    0</span>
+                            </div>
+                            <div class="stat-cell bg-surface-container-lowest/30 p-2.5 rounded-xl border border-white/5 space-y-0.5">
+                                <span class="block text-[7px] text-on-surface-variant/40 font-data-mono">COOLDOWN</span>
+                                <span class="text-[11px] font-bold font-data-mono flex items-center justify-center gap-1"
+                                    id="claim-cooldown">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> READY
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- TAB 3: ADMIN PANEL (Chỉ hiển thị cho Admin) -->
-            <section id="tab-admin-section" class="hidden space-y-6">
-                <!-- Change Passcodes Card -->
-                <div class="glass-panel p-5 rounded-2xl space-y-4">
-                    <span class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest block">Cấu hình mã
-                        truy cập (Vault Passcodes)</span>
-                    <div class="grid grid-cols-2 gap-3 text-xs font-data-mono text-primary-fixed-dim">
+                    <!-- Claim Request Controller -->
+                    <div class="glass-panel p-4 rounded-2xl space-y-3">
                         <div class="space-y-1">
-                            <label class="block text-[8px] text-on-surface-variant/40">ADMIN CODE</label>
-                            <input type="text" id="cfg-pass-admin" value="admin123"
-                                class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-lg p-2 text-center text-xs" />
+                            <label class="font-data-mono text-[8px] text-primary/50 uppercase block">Số lượng cần
+                                lấy</label>
+                            <select id="claim-qty"
+                                class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-xl px-3 py-2.5 font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60 transition-all duration-300">
+                                <option value="1">Lấy 1 tài khoản</option>
+                                <option value="2">Lấy 2 tài khoản</option>
+                                <option value="3">Lấy 3 tài khoản</option>
+                                <option value="5">Lấy 5 tài khoản</option>
+                                <option value="10">Lấy 10 tài khoản</option>
+                            </select>
                         </div>
-                        <div class="space-y-1">
-                            <label class="block text-[8px] text-on-surface-variant/40">TIER 3 CODE</label>
-                            <input type="text" id="cfg-pass-t3" value="tier3"
-                                class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-lg p-2 text-center text-xs" />
-                        </div>
-                        <div class="space-y-1">
-                            <label class="block text-[8px] text-on-surface-variant/40">TIER 2 CODE</label>
-                            <input type="text" id="cfg-pass-t2" value="tier2"
-                                class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-lg p-2 text-center text-xs" />
-                        </div>
-                        <div class="space-y-1">
-                            <label class="block text-[8px] text-on-surface-variant/40">TIER 1 CODE</label>
-                            <input type="text" id="cfg-pass-t1" value="tier1"
-                                class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-lg p-2 text-center text-xs" />
+
+                        <div class="space-y-2 pt-1">
+                            <button onclick="triggerClaim('random')"
+                                class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press py-2.5 px-3 rounded-xl transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">shuffle</span>
+                                Lấy Acc Ngẫu Nhiên
+                            </button>
+
+                            <button id="btn-claim-high" onclick="triggerClaim('high')"
+                                class="ripple w-full hidden bg-rose-500/10 border border-rose-500/30 text-rose-400 btn-press py-2.5 px-3 rounded-xl transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">military_tech</span>
+                                Lấy Acc Rank Cao (7 Ngày/Lần)
+                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Encrypted Database Generator Panel -->
-                <div class="glass-panel p-5 rounded-2xl space-y-4">
-                    <span class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest block">Bộ nạp & Mã
-                        hóa dữ liệu tổng (Vault Generator)</span>
-                    <p class="font-data-mono text-[9px] text-on-surface-variant/40 leading-relaxed">Nhập danh sách tài
-                        khoản dạng thô (Final/Result log). Hệ thống sẽ tự phân loại và tạo file `vault.json.enc` mã hóa
-                        tuyệt đối để bạn up lên Github Pages.</p>
+                    <!-- Claims list output -->
+                    <div class="space-y-2">
+                        <h4 class="font-data-mono text-[8px] text-primary/50 uppercase tracking-widest px-1">Tài khoản vừa
+                            nhận</h4>
+                        <div id="claim-results" class="space-y-2">
+                            <div
+                                class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-[9px] py-6">
+                                Chưa có tài khoản nào được lấy trong phiên này.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: LOCAL FILE FILTER -->
+                <section id="tab-filter-section" class="tab-content hidden space-y-4">
+                    <div class="glass-panel p-4 rounded-2xl space-y-3">
+                        <div
+                            class="flex items-center gap-1.5 font-data-mono text-[9px] text-primary/50 uppercase tracking-widest mb-1">
+                            <span class="material-symbols-outlined text-sm">upload_file</span>
+                            <span>Công cụ lọc tệp cục bộ</span>
+                        </div>
+                        <p class="font-data-mono text-[8px] text-on-surface-variant/40 leading-relaxed">Pake hoặc thả tệp
+                            chứa log tài khoản vào đây để hệ thống thống kê tự động. Dữ liệu chỉ chạy local trong trình
+                            duyệt của bạn và không lưu lên server.</p>
+
+                        <!-- Dropzone -->
+                        <div id="filter-dropzone"
+                            class="glass-panel border-dashed border-2 border-primary/15 hover:border-primary/50 transition-all duration-300 rounded-2xl p-5 flex flex-col items-center justify-center cursor-pointer group space-y-2">
+                            <span
+                                class="material-symbols-outlined text-2xl text-primary/30 group-hover:text-primary-fixed-dim transition-all duration-300">upload</span>
+                            <div class="text-center space-y-0.5">
+                                <p class="font-data-mono text-[10px] text-primary-fixed-dim font-bold tracking-wider">THẢ
+                                    FILE LOGS HOẶC CHỌN TẠI ĐÂY</p>
+                                <p class="font-data-mono text-[8px] text-on-surface-variant/40">CHỈ NHẬN TẬP TIN .TXT</p>
+                            </div>
+                            <input type="file" id="filter-file-input" multiple accept=".txt" class="hidden" />
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="font-data-mono text-[8px] text-primary/50 uppercase block">Hoặc dán trực tiếp
+                                chuỗi log:</label>
+                            <textarea id="filter-text"
+                                placeholder="Dán các dòng log định dạng FINAL = hoặc result = vào đây..."
+                                class="w-full h-28 bg-surface-container-lowest/40 border border-primary/15 rounded-xl p-3 font-data-mono text-[9px] text-primary-fixed-dim/90 focus:outline-none focus:border-primary/50 transition-all duration-300"></textarea>
+                        </div>
+
+                        <button onclick="handleLocalFilter()"
+                            class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press font-data-mono text-[10px] font-bold py-3 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">analytics</span>
+                            Phân Tích Dữ Liệu
+                        </button>
+                    </div>
+
+                    <!-- Analysis Stats -->
+                    <div id="filter-stats-panel"
+                        class="hidden glass-panel p-3 rounded-2xl border border-primary/10 space-y-3">
+                        <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest block">KẾT QUẢ
+                            THỐNG KÊ</span>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs font-data-mono text-primary-fixed-dim">
+                            <div class="stat-cell bg-surface-container-lowest/30 p-2 rounded-xl border border-white/5">
+                                <span class="block text-[7px] text-on-surface-variant/40">TỔNG ACC</span>
+                                <span class="font-bold text-sm" id="local-stat-total">0</span>
+                            </div>
+                            <div class="stat-cell bg-surface-container-lowest/30 p-2 rounded-xl border border-white/5">
+                                <span class="block text-[7px] text-on-surface-variant/40">TƯỚNG TB</span>
+                                <span class="font-bold text-sm" id="local-stat-champs">0</span>
+                            </div>
+                            <div class="stat-cell bg-surface-container-lowest/30 p-2 rounded-xl border border-white/5">
+                                <span class="block text-[7px] text-on-surface-variant/40">SKIN TB</span>
+                                <span class="font-bold text-sm" id="local-stat-skins">0</span>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="space-y-3">
-                        <div class="space-y-1">
-                            <label class="font-data-mono text-[8px] text-rose-400 uppercase tracking-wider block">1.
-                                Nhóm Rank Cao (Tinh Anh I, Cao Thủ, Đại Cao Thủ, Thách Đấu):</label>
-                            <textarea id="raw-t3" placeholder="Dán log rank cao vào đây..."
-                                class="w-full h-24 bg-surface-container-lowest/40 border border-rose-500/20 rounded-xl p-3 font-data-mono text-[9px] focus:outline-none"></textarea>
+                        <div class="flex justify-between items-center px-1">
+                            <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest">Danh sách lọc
+                                được</span>
+                            <button onclick="downloadFilteredLocalTxt()" id="btn-download-filtered"
+                                class="hidden font-data-mono text-[8px] text-primary hover:underline flex items-center gap-1 transition-colors">
+                                <span class="material-symbols-outlined text-[10px]">download</span> TẢI USER:PASS
+                            </button>
                         </div>
-                        <div class="space-y-1">
-                            <label class="font-data-mono text-[8px] text-purple-400 uppercase tracking-wider block">2.
-                                Nhóm Rank Trung (Tinh Anh II, III, IV, V):</label>
-                            <textarea id="raw-t2" placeholder="Dán log rank trung vào đây..."
-                                class="w-full h-24 bg-surface-container-lowest/40 border border-purple-500/20 rounded-xl p-3 font-data-mono text-[9px] focus:outline-none"></textarea>
+                        <div id="local-filter-results" class="space-y-2">
+                            <div
+                                class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-[9px] py-8">
+                                Chưa có dữ liệu nào được phân tích.
+                            </div>
                         </div>
-                        <div class="space-y-1">
-                            <label class="font-data-mono text-[8px] text-cyan-400 uppercase tracking-wider block">3.
-                                Nhóm Rank Thấp (Kim Cương, Bạch Kim, Vàng, Đồng...):</label>
-                            <textarea id="raw-t1" placeholder="Dán log rank thấp vào đây..."
-                                class="w-full h-24 bg-surface-container-lowest/40 border border-cyan-500/20 rounded-xl p-3 font-data-mono text-[9px] focus:outline-none"></textarea>
+                    </div>
+                </section>
+
+                <!-- TAB 3: ADMIN PANEL -->
+                <section id="tab-admin-section" class="tab-content hidden space-y-4">
+                    <!-- Change Passcodes -->
+                    <div class="glass-panel p-4 rounded-2xl space-y-3">
+                        <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest block">Cấu hình mã
+                            truy cập (Vault Passcodes)</span>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-data-mono text-primary-fixed-dim">
+                            <div class="space-y-1">
+                                <label class="block text-[7px] text-on-surface-variant/40">ADMIN CODE</label>
+                                <input type="text" id="cfg-pass-admin" value="admin123"
+                                    class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-xl p-2 text-center text-xs focus:outline-none focus:border-primary/40 transition-all duration-300" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block text-[7px] text-on-surface-variant/40">TIER 3 CODE</label>
+                                <input type="text" id="cfg-pass-t3" value="tier3"
+                                    class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-xl p-2 text-center text-xs focus:outline-none focus:border-primary/40 transition-all duration-300" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block text-[7px] text-on-surface-variant/40">TIER 2 CODE</label>
+                                <input type="text" id="cfg-pass-t2" value="tier2"
+                                    class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-xl p-2 text-center text-xs focus:outline-none focus:border-primary/40 transition-all duration-300" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block text-[7px] text-on-surface-variant/40">TIER 1 CODE</label>
+                                <input type="text" id="cfg-pass-t1" value="tier1"
+                                    class="w-full bg-surface-container-lowest/40 border border-primary/10 rounded-xl p-2 text-center text-xs focus:outline-none focus:border-primary/40 transition-all duration-300" />
+                            </div>
                         </div>
                     </div>
 
-                    <button onclick="generateEncryptedVault()"
-                        class="w-full bg-rose-500/10 border border-rose-500/30 text-rose-400 active:scale-95 font-data-mono text-xs font-bold py-3.5 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
-                        <span class="material-symbols-outlined text-base">enhanced_encryption</span>
-                        Tải File vault.json.enc Đã Mã Hóa
-                    </button>
-                </div>
+                    <!-- Encrypted Database Generator -->
+                    <div class="glass-panel p-4 rounded-2xl space-y-3">
+                        <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest block">Bộ nạp & Mã
+                            hóa dữ liệu (Vault Generator)</span>
+                        <p class="font-data-mono text-[8px] text-on-surface-variant/40 leading-relaxed">Nhập danh sách tài
+                            khoản dạng thô. Hệ thống sẽ tự phân loại và tạo file `vault.json.enc` mã hóa.</p>
 
-                <!-- Admin Bypass & Stats Monitor -->
-                <div class="glass-panel p-5 rounded-2xl space-y-3">
-                    <span class="font-data-mono text-[10px] text-primary/60 uppercase tracking-widest block">Theo dõi Cơ
-                        sở dữ liệu hiện tại</span>
-                    <div
-                        class="text-[10px] font-data-mono text-on-surface-variant/60 leading-relaxed space-y-1 bg-surface-container-lowest/40 p-3 rounded-lg border border-white/5">
-                        <div>&gt; T1_POOL ACCOUNTS: <span class="text-cyan-400" id="adm-t1-cnt">0</span></div>
-                        <div>&gt; T2_POOL ACCOUNTS: <span class="text-purple-400" id="adm-t2-cnt">0</span></div>
-                        <div>&gt; T3_POOL ACCOUNTS: <span class="text-rose-400" id="adm-t3-cnt">0</span></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TAB 4: HỒ SƠ (PROFILE) - Hiển thị Key, UDID, Thời gian còn lại, Phân cấp -->
-            <section id="tab-profile-section" class="hidden space-y-6">
-                <div class="glass-panel p-5 rounded-2xl space-y-4 neon-border-pulse">
-                    <div
-                        class="flex items-center gap-2 font-data-mono text-[10px] text-primary/60 uppercase tracking-widest">
-                        <span class="material-symbols-outlined text-sm">badge</span>
-                        <span>Thông tin kích hoạt</span>
-                    </div>
-
-                    <!-- Phân cấp hiện tại -->
-                    <div class="bg-surface-container-lowest/40 p-4 rounded-xl border border-primary/10 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span
-                                class="font-data-mono text-[9px] text-on-surface-variant/40 uppercase tracking-wider">Phân
-                                cấp hiện tại</span>
-                            <span id="profile-tier-badge"
-                                class="px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-primary/10 border border-primary/20 text-primary-fixed-dim">CẤP
-                                1</span>
+                        <div class="space-y-2">
+                            <div class="space-y-1">
+                                <label class="font-data-mono text-[7px] text-rose-400 uppercase tracking-wider block">1.
+                                    Nhóm Rank Cao (Tinh Anh I, Cao Thủ, Đại Cao Thủ, Thách Đấu):</label>
+                                <textarea id="raw-t3" placeholder="Dán log rank cao vào đây..."
+                                    class="w-full h-20 bg-surface-container-lowest/40 border border-rose-500/20 rounded-xl p-2.5 font-data-mono text-[8px] focus:outline-none focus:border-rose-500/40 transition-all duration-300"></textarea>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-data-mono text-[7px] text-purple-400 uppercase tracking-wider block">2.
+                                    Nhóm Rank Trung (Tinh Anh II, III, IV, V):</label>
+                                <textarea id="raw-t2" placeholder="Dán log rank trung vào đây..."
+                                    class="w-full h-20 bg-surface-container-lowest/40 border border-purple-500/20 rounded-xl p-2.5 font-data-mono text-[8px] focus:outline-none focus:border-purple-500/40 transition-all duration-300"></textarea>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-data-mono text-[7px] text-cyan-400 uppercase tracking-wider block">3.
+                                    Nhóm Rank Thấp (Kim Cương, Bạch Kim, Vàng, Đồng...):</label>
+                                <textarea id="raw-t1" placeholder="Dán log rank thấp vào đây..."
+                                    class="w-full h-20 bg-surface-container-lowest/40 border border-cyan-500/20 rounded-xl p-2.5 font-data-mono text-[8px] focus:outline-none focus:border-cyan-500/40 transition-all duration-300"></textarea>
+                            </div>
                         </div>
 
-                        <!-- Key -->
-                        <div class="flex items-center justify-between pt-2 border-t border-primary/5">
-                            <span
-                                class="font-data-mono text-[9px] text-on-surface-variant/40 uppercase tracking-wider">Key</span>
-                            <div class="flex items-center gap-1.5">
+                        <button onclick="generateEncryptedVault()"
+                            class="ripple w-full bg-rose-500/10 border border-rose-500/30 text-rose-400 btn-press font-data-mono text-[10px] font-bold py-3 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">enhanced_encryption</span>
+                            Tải File vault.json.enc Đã Mã Hóa
+                        </button>
+                    </div>
+
+                    <!-- Stats Monitor -->
+                    <div class="glass-panel p-4 rounded-2xl space-y-3">
+                        <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest block">Theo dõi Cơ
+                            sở dữ liệu</span>
+                        <div
+                            class="text-[9px] font-data-mono text-on-surface-variant/60 leading-relaxed space-y-1 bg-surface-container-lowest/40 p-3 rounded-xl border border-white/5">
+                            <div>&gt; T1_POOL: <span class="text-cyan-400" id="adm-t1-cnt">0</span></div>
+                            <div>&gt; T2_POOL: <span class="text-purple-400" id="adm-t2-cnt">0</span></div>
+                            <div>&gt; T3_POOL: <span class="text-rose-400" id="adm-t3-cnt">0</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: PROFILE -->
+                <section id="tab-profile-section" class="tab-content hidden space-y-4">
+                    <div class="glass-panel p-4 rounded-2xl space-y-3 neon-border-pulse">
+                        <div
+                            class="flex items-center gap-2 font-data-mono text-[9px] text-primary/50 uppercase tracking-widest">
+                            <span class="material-symbols-outlined text-sm">badge</span>
+                            <span>Thông tin kích hoạt</span>
+                        </div>
+
+                        <div class="bg-surface-container-lowest/40 p-3 rounded-xl border border-primary/10 space-y-3">
+                            <div class="flex items-center justify-between">
                                 <span
-                                    class="font-data-mono text-xs text-primary-fixed-dim select-all truncate max-w-[160px]"
-                                    id="profile-key">---</span>
-                                <button
-                                    onclick="copyToClipboard(document.getElementById('profile-key').innerText, this)"
-                                    class="text-primary/40 hover:text-primary active:scale-75 transition-all">
-                                    <span class="material-symbols-outlined text-sm">content_copy</span>
-                                </button>
+                                    class="font-data-mono text-[8px] text-on-surface-variant/40 uppercase tracking-wider">Phân
+                                    cấp</span>
+                                <span id="profile-tier-badge"
+                                    class="px-3 py-1 rounded-full text-[9px] font-bold font-data-mono uppercase tracking-wider bg-primary/10 border border-primary/20 text-primary-fixed-dim">CẤP
+                                    1</span>
                             </div>
-                        </div>
 
-                        <!-- UDID -->
-                        <div class="flex items-center justify-between pt-2 border-t border-primary/5">
-                            <span
-                                class="font-data-mono text-[9px] text-on-surface-variant/40 uppercase tracking-wider">UDID</span>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center justify-between pt-2 border-t border-primary/5">
                                 <span
-                                    class="font-data-mono text-[10px] text-on-surface-variant/60 select-all truncate max-w-[180px]"
-                                    id="profile-udid">---</span>
-                                <button
-                                    onclick="copyToClipboard(document.getElementById('profile-udid').innerText, this)"
-                                    class="text-primary/40 hover:text-primary active:scale-75 transition-all">
-                                    <span class="material-symbols-outlined text-sm">content_copy</span>
-                                </button>
+                                    class="font-data-mono text-[8px] text-on-surface-variant/40 uppercase tracking-wider">Key</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span
+                                        class="font-data-mono text-[10px] text-primary-fixed-dim select-all truncate max-w-[150px]"
+                                        id="profile-key">---</span>
+                                    <button
+                                        onclick="copyToClipboard(document.getElementById('profile-key').innerText, this)"
+                                        class="text-primary/40 hover:text-primary btn-press transition-all">
+                                        <span class="material-symbols-outlined text-sm">content_copy</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-primary/5">
+                                <span
+                                    class="font-data-mono text-[8px] text-on-surface-variant/40 uppercase tracking-wider">UDID</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span
+                                        class="font-data-mono text-[9px] text-on-surface-variant/60 select-all truncate max-w-[170px]"
+                                        id="profile-udid">---</span>
+                                    <button
+                                        onclick="copyToClipboard(document.getElementById('profile-udid').innerText, this)"
+                                        class="text-primary/40 hover:text-primary btn-press transition-all">
+                                        <span class="material-symbols-outlined text-sm">content_copy</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-primary/5">
+                                <span
+                                    class="font-data-mono text-[8px] text-on-surface-variant/40 uppercase tracking-wider">Thời
+                                    gian còn lại</span>
+                                <span class="font-data-mono text-[10px] font-bold text-emerald-400"
+                                    id="profile-expiry">---</span>
                             </div>
                         </div>
 
-                        <!-- Thời gian còn lại -->
-                        <div class="flex items-center justify-between pt-2 border-t border-primary/5">
-                            <span
-                                class="font-data-mono text-[9px] text-on-surface-variant/40 uppercase tracking-wider">Thời
-                                gian còn lại</span>
-                            <span class="font-data-mono text-xs font-bold text-emerald-400"
-                                id="profile-expiry">---</span>
+                        <div class="bg-surface-container-lowest/30 p-3 rounded-xl border border-white/5 space-y-1.5">
+                            <span class="font-data-mono text-[7px] text-primary/40 uppercase tracking-widest block">Hướng
+                                dẫn phân cấp Key</span>
+                            <div class="grid grid-cols-1 gap-1 font-data-mono text-[8px]">
+                                <div class="flex items-center gap-2 text-rose-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Key chứa "year" → ADMIN
+                                </div>
+                                <div class="flex items-center gap-2 text-rose-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Key chứa "month" → Cấp 3
+                                </div>
+                                <div class="flex items-center gap-2 text-purple-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Key chứa "week" → Cấp 2
+                                </div>
+                                <div class="flex items-center gap-2 text-cyan-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Key chứa "day" → Cấp 1
+                                </div>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Hướng dẫn phân cấp -->
-                    <div class="bg-surface-container-lowest/30 p-3 rounded-lg border border-white/5 space-y-1.5">
-                        <span class="font-data-mono text-[8px] text-primary/40 uppercase tracking-widest block">Hướng
-                            dẫn phân cấp Key</span>
-                        <div class="grid grid-cols-1 gap-1 font-data-mono text-[9px]">
-                            <div class="flex items-center gap-2 text-rose-300">
-                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Key chứa "year" → ADMIN
-                            </div>
-                            <div class="flex items-center gap-2 text-rose-400">
-                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Key chứa "month" → Cấp 3
-                            </div>
-                            <div class="flex items-center gap-2 text-purple-400">
-                                <span class="w-2 h-2 rounded-full bg-purple-400"></span> Key chứa "week" → Cấp 2
-                            </div>
-                            <div class="flex items-center gap-2 text-cyan-400">
-                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Key chứa "day" → Cấp 1
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+                </section>
+            </div>
         </main>
 
         <!-- Minimal Footer Status -->
-        <footer class="pt-6 pb-6 text-center border-t border-primary/5">
+        <footer class="py-4 text-center border-t border-primary/5">
             <div
-                class="inline-flex items-center gap-4 px-4 py-2 rounded-full bg-surface-container-low/40 border border-primary/5">
-                <div class="flex items-center gap-1.5 font-data-mono text-[9px] text-on-surface-variant/40">
-                    <span class="material-symbols-outlined text-xs">memory</span>
+                class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-surface-container-low/40 border border-primary/5">
+                <div class="flex items-center gap-1.5 font-data-mono text-[8px] text-on-surface-variant/40">
+                    <span class="material-symbols-outlined text-[10px]">memory</span>
                     <span id="footer-mem">MEM: 44%</span>
                 </div>
                 <div class="w-[1px] h-3 bg-primary/10"></div>
-                <div class="flex items-center gap-1.5 font-data-mono text-[9px] text-on-surface-variant/40">
-                    <span class="material-symbols-outlined text-xs">speed</span>
+                <div class="flex items-center gap-1.5 font-data-mono text-[8px] text-on-surface-variant/40">
+                    <span class="material-symbols-outlined text-[10px]">speed</span>
                     <span id="footer-latency">LATENCY: 15ms</span>
                 </div>
             </div>
@@ -583,20 +708,18 @@
 
         // Global pools
         let database = {
-            t1: [], // Pool 1 (Low rank)
-            t2: [], // Pool 2 (Mid rank)
-            t3: []  // Pool 3 (High rank)
+            t1: [],
+            t2: [],
+            t3: []
         };
 
-        // User session
         let userRole = 'TIER1';
         let accessPasscode = '';
         let userSession = {
             claimedAccIds: [],
-            claims: [] // logs of { time, count, type }
+            claims: []
         };
 
-        // Key-based profile data (nhận từ iOS Menu qua URL params)
         let deviceProfile = {
             key: '',
             udid: '',
@@ -617,7 +740,7 @@
         const claimCooldownNode = document.getElementById('claim-cooldown');
         const btnClaimHigh = document.getElementById('btn-claim-high');
 
-        // Local Filter DOM nodes
+        // Local Filter DOM
         const filterDropzone = document.getElementById('filter-dropzone');
         const filterFileInput = document.getElementById('filter-file-input');
         const filterText = document.getElementById('filter-text');
@@ -626,7 +749,7 @@
         const btnDownloadFiltered = document.getElementById('btn-download-filtered');
         let filteredLocalAccounts = [];
 
-        // Tab views DOM nodes
+        // Tab views
         const tabs = {
             claim: document.getElementById('tab-claim-section'),
             filter: document.getElementById('tab-filter-section'),
@@ -639,6 +762,10 @@
             admin: document.getElementById('nav-admin'),
             profile: document.getElementById('nav-profile')
         };
+        const tabIndicator = document.getElementById('tab-indicator');
+
+        let currentTab = 'claim';
+        let isSwitching = false;
 
         // On init
         window.addEventListener('DOMContentLoaded', () => {
@@ -646,14 +773,12 @@
             setupFileHandlers();
             simulateLatencyAndMemory();
 
-            // If coming from iOS menu with key, show auto-login button
             if (deviceProfile.fromMenu && deviceProfile.key) {
                 document.getElementById('ios-menu-hint').classList.remove('hidden');
                 addLoginLog('IOS MENU DETECTED - KEY AUTO-AUTH AVAILABLE.', 'text-emerald-400');
                 addLoginLog('KEY LEVEL: ' + deviceProfile.keyLevelLabel + ' (' + deviceProfile.key + ')', 'text-cyan-400');
             }
 
-            // Check if passcode already saved in session
             const cachedPass = sessionStorage.getItem('neural_vault_auth');
             if (cachedPass) {
                 passcodeInput.value = cachedPass;
@@ -661,7 +786,7 @@
             }
         });
 
-        // Parse URL parameters to receive key, UDID, expiry from iOS Menu (More tab)
+        // Parse URL parameters
         function parseDeviceProfileFromURL() {
             const params = new URLSearchParams(window.location.search);
             const key = params.get('key');
@@ -675,23 +800,19 @@
                 deviceProfile.fromMenu = true;
                 deviceProfile.keyLevel = detectKeyLevel(key);
                 deviceProfile.keyLevelLabel = getKeyLevelLabel(deviceProfile.keyLevel);
-
-                console.log('[NEURAL_OS] Nhận dữ liệu từ iOS Menu: Key=' + key + ', Level=' + deviceProfile.keyLevelLabel);
             }
         }
 
-        // Phát hiện phân cấp từ key: "day" = Cấp 1, "week" = Cấp 2, "month" = Cấp 3, "year" = ADMIN
         function detectKeyLevel(keyStr) {
             if (!keyStr) return 1;
             const lowerKey = keyStr.toLowerCase();
-            if (lowerKey.includes('year')) return 99;   // ADMIN
-            if (lowerKey.includes('month')) return 3;   // Cấp 3
-            if (lowerKey.includes('week')) return 2;    // Cấp 2
-            if (lowerKey.includes('day')) return 1;     // Cấp 1
-            return 1; // Mặc định cấp 1 nếu không khớp
+            if (lowerKey.includes('year')) return 99;
+            if (lowerKey.includes('month')) return 3;
+            if (lowerKey.includes('week')) return 2;
+            if (lowerKey.includes('day')) return 1;
+            return 1;
         }
 
-        // Lấy nhãn phân cấp từ level number
         function getKeyLevelLabel(level) {
             switch (level) {
                 case 99: return 'ADMIN';
@@ -702,7 +823,6 @@
             }
         }
 
-        // Map key level to TIER role
         function keyLevelToTierRole(level) {
             switch (level) {
                 case 99: return 'ADMIN';
@@ -713,12 +833,11 @@
             }
         }
 
-        // Tính thời gian còn lại từ expiry date string
         function computeRemainingTime(expiryStr) {
             if (!expiryStr || expiryStr === '---') return 'Không xác định';
             try {
                 const expiryDate = new Date(expiryStr);
-                if (isNaN(expiryDate.getTime())) return expiryStr; // Trả về nguyên gốc nếu không parse được
+                if (isNaN(expiryDate.getTime())) return expiryStr;
                 const now = new Date();
                 const diffMs = expiryDate - now;
                 if (diffMs <= 0) return 'Đã hết hạn';
@@ -731,7 +850,6 @@
             }
         }
 
-        // Render thông tin hồ sơ (profile tab) từ dữ liệu thiết bị
         function renderProfileTab() {
             document.getElementById('profile-key').innerText = deviceProfile.key || '---';
             document.getElementById('profile-udid').innerText = deviceProfile.udid || '---';
@@ -740,21 +858,20 @@
             const tierBadge = document.getElementById('profile-tier-badge');
             const level = deviceProfile.keyLevel;
             if (level === 99) {
-                tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 text-rose-300';
+                tierBadge.className = 'px-3 py-1 rounded-full text-[9px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 text-rose-300';
                 tierBadge.innerText = 'ADMIN';
             } else if (level === 3) {
-                tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/10 border border-rose-500/20 text-rose-400';
+                tierBadge.className = 'px-3 py-1 rounded-full text-[9px] font-bold font-data-mono uppercase tracking-wider bg-rose-500/10 border border-rose-500/20 text-rose-400';
                 tierBadge.innerText = 'CẤP 3';
             } else if (level === 2) {
-                tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-purple-500/10 border border-purple-500/20 text-purple-400';
+                tierBadge.className = 'px-3 py-1 rounded-full text-[9px] font-bold font-data-mono uppercase tracking-wider bg-purple-500/10 border border-purple-500/20 text-purple-400';
                 tierBadge.innerText = 'CẤP 2';
             } else {
-                tierBadge.className = 'px-3 py-1 rounded-full text-[10px] font-bold font-data-mono uppercase tracking-wider bg-cyan-500/10 border border-cyan-500/20 text-cyan-400';
+                tierBadge.className = 'px-3 py-1 rounded-full text-[9px] font-bold font-data-mono uppercase tracking-wider bg-cyan-500/10 border border-cyan-500/20 text-cyan-400';
                 tierBadge.innerText = 'CẤP 1';
             }
         }
 
-        // Add visual logs to login box
         function addLoginLog(msg, color = '') {
             const time = new Date().toLocaleTimeString();
             const col = color ? `class="${color}"` : '';
@@ -762,7 +879,6 @@
             loginLogs.scrollTop = loginLogs.scrollHeight;
         }
 
-        // Simulating memory/latency stats
         function simulateLatencyAndMemory() {
             setInterval(() => {
                 const mem = Math.floor(40 + Math.random() * 8);
@@ -772,9 +888,7 @@
             }, 5000);
         }
 
-        // Setup dropzones
         function setupFileHandlers() {
-            // Dropzone click
             filterDropzone.addEventListener('click', () => filterFileInput.click());
             filterFileInput.addEventListener('change', (e) => {
                 if (e.target.files.length > 0) processLocalFilterFiles(e.target.files);
@@ -796,19 +910,17 @@
             });
         }
 
-        // Standard Rank classification
         function getRankTier(rankStr) {
             const r = String(rankStr).toUpperCase();
             if (r.includes('THÁCH ĐẤU') || r.includes('CAO THỦ') || r.includes('TINH ANH I') || r.includes('T.ANH I')) {
-                return 'high'; // Pool 3
+                return 'high';
             }
             if (r.includes('TINH ANH') || r.includes('T.ANH')) {
-                return 'mid'; // Pool 2
+                return 'mid';
             }
-            return 'low'; // Pool 1
+            return 'low';
         }
 
-        // Generic Single Account Parser
         function parseAccountLine(line, index) {
             if (!line || !line.trim()) return null;
             const credMatch = line.match(/(?:FINAL|result)\s*=\s*([^|\s]+:[^|\s]+)/i);
@@ -890,9 +1002,11 @@
             return account;
         }
 
-        // Dynamic view tab switcher
+        // Animated tab switching
         function switchTab(tabName) {
-            // Apply access rules
+            if (isSwitching) return;
+
+            // Access rules
             if (tabName === 'filter' && (userRole === 'TIER1')) {
                 alert('Quyền cấp 1 không được phép truy cập chức năng Lọc File.');
                 return;
@@ -902,23 +1016,81 @@
                 return;
             }
 
-            // Render profile data when switching to profile tab
             if (tabName === 'profile') {
                 renderProfileTab();
             }
 
-            for (const [name, sec] of Object.entries(tabs)) {
+            if (currentTab === tabName) return;
+
+            isSwitching = true;
+            const oldTab = currentTab;
+            const oldSection = tabs[oldTab];
+            const newSection = tabs[tabName];
+
+            // Update tab indicator position
+            updateTabIndicator(tabName);
+
+            // Update nav button styles
+            for (const [name, btn] of Object.entries(navBtns)) {
                 if (name === tabName) {
-                    sec.classList.remove('hidden');
-                    navBtns[name].className = 'py-3 px-2 border-b-2 border-primary-fixed-dim text-primary-fixed-dim flex items-center gap-1.5';
+                    btn.classList.add('nav-active');
+                    btn.classList.remove('text-on-surface-variant/50');
                 } else {
-                    sec.classList.add('hidden');
-                    navBtns[name].className = 'py-3 px-2 border-b-2 border-transparent text-on-surface-variant/50 flex items-center gap-1.5';
+                    btn.classList.remove('nav-active');
+                    btn.classList.add('text-on-surface-variant/50');
                 }
+            }
+
+            // Animate: leave old tab
+            if (oldSection) {
+                oldSection.classList.remove('active');
+                oldSection.classList.add('leaving');
+
+                setTimeout(() => {
+                    oldSection.classList.add('hidden');
+                    oldSection.classList.remove('leaving');
+
+                    // Enter new tab
+                    newSection.classList.remove('hidden');
+                    newSection.classList.add('entering');
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            newSection.classList.remove('entering');
+                            newSection.classList.add('active');
+                            currentTab = tabName;
+                            isSwitching = false;
+                        });
+                    });
+                }, 200);
+            } else {
+                // First time or section missing
+                newSection.classList.remove('hidden');
+                newSection.classList.add('entering');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        newSection.classList.remove('entering');
+                        newSection.classList.add('active');
+                        currentTab = tabName;
+                        isSwitching = false;
+                    });
+                });
             }
         }
 
-        // Encrypted database generation from Admin dashboard
+        // Update sliding tab indicator
+        function updateTabIndicator(tabName) {
+            const tabOrder = ['claim', 'filter', 'admin', 'profile'];
+            const idx = tabOrder.indexOf(tabName);
+            if (idx === -1) return;
+
+            const pct = (idx / tabOrder.length) * 100;
+            const widthPct = 100 / tabOrder.length;
+            tabIndicator.style.left = pct + '%';
+            tabIndicator.style.width = widthPct + '%';
+        }
+
+        // Encrypted database generation
         function generateEncryptedVault() {
             const pAdmin = document.getElementById('cfg-pass-admin').value.trim();
             const pT3 = document.getElementById('cfg-pass-t3').value.trim();
@@ -937,12 +1109,10 @@
             let index = 1;
             const t1Accs = [], t2Accs = [], t3Accs = [];
 
-            // Parse lines
             raw1.forEach(l => { const acc = parseAccountLine(l, index++); if (acc) t1Accs.push(acc); });
             raw2.forEach(l => { const acc = parseAccountLine(l, index++); if (acc) t2Accs.push(acc); });
             raw3.forEach(l => { const acc = parseAccountLine(l, index++); if (acc) t3Accs.push(acc); });
 
-            // Package encrypted structures
             const vault = {
                 t1_pass_enc: encrypt(pT1, pAdmin),
                 t2_pass_enc: encrypt(pT2, pAdmin),
@@ -950,7 +1120,6 @@
                 t1_pass_enc_by_t2: encrypt(pT1, pT2),
                 t1_pass_enc_by_t3: encrypt(pT1, pT3),
                 t2_pass_enc_by_t3: encrypt(pT2, pT3),
-
                 t1_accounts_enc: encrypt(t1Accs, pT1),
                 t2_accounts_enc: encrypt(t2Accs, pT2),
                 t3_accounts_enc: encrypt(t3Accs, pT3)
@@ -967,9 +1136,8 @@
             alert('Đã sinh file vault.json.enc thành công! Hãy copy file này vào thư mục chứa web và tải lên Github.');
         }
 
-        // Mock Default Vault Database for out-of-the-box local testing
+        // Mock Default Vault Database
         function getMockVault() {
-            // Default demo credentials
             const pAdmin = "admin123";
             const pT3 = "tier3";
             const pT2 = "tier2";
@@ -1007,14 +1175,12 @@
                 t1_pass_enc_by_t2: encrypt(pT1, pT2),
                 t1_pass_enc_by_t3: encrypt(pT1, pT3),
                 t2_pass_enc_by_t3: encrypt(pT2, pT3),
-
                 t1_accounts_enc: encrypt(t1Parsed, pT1),
                 t2_accounts_enc: encrypt(t2Parsed, pT2),
                 t3_accounts_enc: encrypt(t3Parsed, pT3)
             };
         }
 
-        // Load encrypted user session
         function loadUserSession(code) {
             const hash = CryptoJS.SHA256(code).toString();
             const raw = localStorage.getItem('neural_session_' + hash);
@@ -1025,25 +1191,19 @@
                     return;
                 }
             }
-            userSession = {
-                claimedAccIds: [],
-                claims: []
-            };
+            userSession = { claimedAccIds: [], claims: [] };
             saveUserSession(code);
         }
 
-        // Save session state
         function saveUserSession(code) {
             const hash = CryptoJS.SHA256(code).toString();
             const encrypted = encrypt(userSession, code);
             localStorage.setItem('neural_session_' + hash, encrypted);
         }
 
-        // Handle Vault Access Code Decryption & Entry
         async function handleLogin() {
             const code = passcodeInput.value.trim();
 
-            // Nếu đến từ iOS Menu và không nhập passcode, tự động đăng nhập theo key
             if (!code && deviceProfile.fromMenu && deviceProfile.key) {
                 addLoginLog('AUTO-AUTH VIA IOS MENU KEY DETECTED...');
                 authenticatedByKey();
@@ -1059,7 +1219,6 @@
             let vaultData = null;
 
             try {
-                // Try fetching hosted DB
                 const response = await fetch('vault.json.enc');
                 if (response.ok) {
                     vaultData = await response.json();
@@ -1072,14 +1231,12 @@
                 vaultData = getMockVault();
             }
 
-            // Authentication & Decryption Pipeline
             let authenticated = false;
             database = { t1: [], t2: [], t3: [] };
 
-            // 1. Try Admin decryption
+            // 1. Try Admin
             const decT1Pass = decrypt(vaultData.t1_pass_enc, code);
             if (decT1Pass) {
-                // It's Admin code!
                 const decT2Pass = decrypt(vaultData.t2_pass_enc, code);
                 const decT3Pass = decrypt(vaultData.t3_pass_enc, code);
 
@@ -1093,15 +1250,13 @@
                 addLoginLog('AUTHENTICATED AS ROOT ADMIN.', 'text-emerald-400');
             }
 
-            // 2. Try Tier 3 decryption
+            // 2. Try Tier 3
             if (!authenticated) {
                 const decT3Accs = decrypt(vaultData.t3_accounts_enc, code);
                 if (decT3Accs) {
                     database.t3 = decT3Accs;
-                    // Derive T2 and T1 keys
                     const t2Key = decrypt(vaultData.t2_pass_enc_by_t3, code);
                     const t1Key = decrypt(vaultData.t1_pass_enc_by_t3, code);
-
                     database.t2 = decrypt(vaultData.t2_accounts_enc, t2Key) || [];
                     database.t1 = decrypt(vaultData.t1_accounts_enc, t1Key) || [];
 
@@ -1112,12 +1267,11 @@
                 }
             }
 
-            // 3. Try Tier 2 decryption
+            // 3. Try Tier 2
             if (!authenticated) {
                 const decT2Accs = decrypt(vaultData.t2_accounts_enc, code);
                 if (decT2Accs) {
                     database.t2 = decT2Accs;
-                    // Derive T1 key
                     const t1Key = decrypt(vaultData.t1_pass_enc_by_t2, code);
                     database.t1 = decrypt(vaultData.t1_accounts_enc, t1Key) || [];
 
@@ -1128,7 +1282,7 @@
                 }
             }
 
-            // 4. Try Tier 1 decryption
+            // 4. Try Tier 1
             if (!authenticated) {
                 const decT1Accs = decrypt(vaultData.t1_accounts_enc, code);
                 if (decT1Accs) {
@@ -1144,8 +1298,6 @@
                 sessionStorage.setItem('neural_vault_auth', code);
                 loadUserSession(code);
                 initializeDashboardViews();
-
-                // Hide Login and show app
                 loginWall.classList.add('hidden');
                 mainApp.classList.remove('hidden');
             } else {
@@ -1154,15 +1306,11 @@
             }
         }
 
-        // Key-based authentication (từ iOS Menu - không cần passcode)
         async function authenticatedByKey() {
             addLoginLog('AUTHENTICATING VIA DEVICE KEY PROFILE...', 'text-cyan-400');
-
-            // Set role dựa trên key level
             userRole = keyLevelToTierRole(deviceProfile.keyLevel);
             accessPasscode = deviceProfile.key;
 
-            // Load vault data cho database
             let vaultData = null;
             try {
                 const response = await fetch('vault.json.enc');
@@ -1178,8 +1326,6 @@
             }
 
             database = { t1: [], t2: [], t3: [] };
-
-            // Giải mã database phù hợp với key level
             const pAdmin = "admin123";
             const decT1Pass = decrypt(vaultData.t1_pass_enc, pAdmin);
             const decT2Pass = decrypt(vaultData.t2_pass_enc, pAdmin);
@@ -1205,22 +1351,16 @@
             }
 
             addLoginLog('AUTHENTICATED AS ' + userRole + ' VIA DEVICE KEY.', 'text-emerald-400');
-
             sessionStorage.setItem('neural_vault_auth', accessPasscode);
             loadUserSession(accessPasscode);
             initializeDashboardViews();
-
             loginWall.classList.add('hidden');
             mainApp.classList.remove('hidden');
         }
 
-        // Initialize UI settings per role
         function initializeDashboardViews() {
-            // Nếu đến từ iOS Menu (More tab) và key có sẵn, ghi đè role theo key
-            // Admin giữ nguyên (passcode admin123 luôn là ADMIN), key "year" cũng là ADMIN
             if (deviceProfile.fromMenu) {
                 const keyTier = keyLevelToTierRole(deviceProfile.keyLevel);
-                // Ghi đè role từ key (kể cả ADMIN từ "year")
                 userRole = keyTier;
             }
 
@@ -1251,35 +1391,33 @@
                 btnClaimHigh.classList.add('hidden');
             }
 
-            // Update stats
             document.getElementById('adm-t1-cnt').textContent = database.t1.length;
             document.getElementById('adm-t2-cnt').textContent = database.t2.length;
             document.getElementById('adm-t3-cnt').textContent = database.t3.length;
 
             updateClaimLimitsUi();
-            switchTab('claim');
+            // Initialize first tab with animation
+            tabs.claim.classList.add('active');
+            updateTabIndicator('claim');
+            currentTab = 'claim';
         }
 
-        // Log out
         function handleLogout() {
             sessionStorage.removeItem('neural_vault_auth');
             accessPasscode = '';
-            currentSession = null;
             loginWall.classList.remove('hidden');
             mainApp.classList.add('hidden');
             passcodeInput.value = '';
             addLoginLog('SESSION TERMINATED. STANDBY.');
         }
 
-        // Live limits calculations
         function getLimits() {
             if (userRole === 'TIER1') return { maxPerClaim: 5, dailyCap: 10 };
             if (userRole === 'TIER2') return { maxPerClaim: 10, dailyCap: 15 };
             if (userRole === 'TIER3') return { maxPerClaim: 10, dailyCap: 30 };
-            return { maxPerClaim: 999, dailyCap: 999 }; // ADMIN
+            return { maxPerClaim: 999, dailyCap: 999 };
         }
 
-        // Update Limits statistics in screen panel
         function updateClaimLimitsUi() {
             if (userRole === 'ADMIN') {
                 claimUsed.textContent = "Bypass (∞)";
@@ -1288,16 +1426,12 @@
             }
 
             const limits = getLimits();
-
-            // Clean older than 24h logs
             const now = Date.now();
             userSession.claims = userSession.claims.filter(c => now - c.time < 24 * 3600 * 1000);
 
-            // Calculate total today
             const dailyUsed = userSession.claims.reduce((acc, c) => acc + c.count, 0);
             claimUsed.textContent = `${dailyUsed} / ${limits.dailyCap}`;
 
-            // Cooldown check for random claim
             const randClaims = userSession.claims.filter(c => c.type === 'random');
             if (randClaims.length > 0) {
                 const lastClaim = randClaims[randClaims.length - 1].time;
@@ -1309,8 +1443,6 @@
                     const minutes = Math.floor(remaining / 60);
                     const seconds = remaining % 60;
                     claimCooldownNode.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> WAIT ${minutes}:${String(seconds).padStart(2, '0')}`;
-
-                    // Trigger countdown loop
                     setTimeout(updateClaimLimitsUi, 1000);
                     return;
                 }
@@ -1319,23 +1451,19 @@
             claimCooldownNode.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> READY`;
         }
 
-        // Check if user is eligible to claim
         function verifyClaimEligibility(qty, type) {
             if (userRole === 'ADMIN') return true;
 
             const limits = getLimits();
             const now = Date.now();
 
-            // Daily limits check
             const dailyUsed = userSession.claims.reduce((acc, c) => acc + c.count, 0);
             if (dailyUsed + qty > limits.dailyCap) {
                 alert(`Không thể lấy! Hạn mức ngày của bạn là ${limits.dailyCap} tài khoản (Hôm nay đã lấy ${dailyUsed}).`);
                 return false;
             }
 
-            // Cooldown check
             if (type === 'random') {
-                // Limit per claim check
                 if (qty > limits.maxPerClaim) {
                     alert(`Phân cấp của bạn chỉ được lấy tối đa ${limits.maxPerClaim} tài khoản mỗi lần.`);
                     return false;
@@ -1350,7 +1478,6 @@
                     }
                 }
             } else if (type === 'high') {
-                // Tier 3 only
                 if (userRole !== 'TIER3') {
                     alert('Chỉ tài khoản cấp 3 mới được phép lấy trực tiếp tài khoản rank cao.');
                     return false;
@@ -1371,24 +1498,19 @@
             return true;
         }
 
-        // Execute Claim accounts
         function triggerClaim(type) {
             const qtySelect = document.getElementById('claim-qty');
             const qty = type === 'high' ? 1 : parseInt(qtySelect.value);
 
             if (!verifyClaimEligibility(qty, type)) return;
 
-            // Gather candidate pool
             let poolCandidates = [];
             const claimed = new Set(userSession.claimedAccIds);
 
             if (type === 'high') {
-                // Only Pool 3 (High rank)
                 poolCandidates = database.t3.filter(a => !claimed.has(a.id));
             } else {
-                // Random claims with different weights
                 if (userRole === 'TIER1') {
-                    // 90% Pool 1 (Low), 10% Pool 2 (Mid)
                     const p1 = database.t1.filter(a => !claimed.has(a.id));
                     const p2 = database.t2.filter(a => !claimed.has(a.id));
 
@@ -1401,13 +1523,11 @@
                             const idx = Math.floor(Math.random() * p1.length);
                             poolCandidates.push(p1.splice(idx, 1)[0]);
                         } else if (p2.length > 0) {
-                            // Fallback
                             const idx = Math.floor(Math.random() * p2.length);
                             poolCandidates.push(p2.splice(idx, 1)[0]);
                         }
                     }
                 } else if (userRole === 'TIER2') {
-                    // 50% Pool 1 (Low), 50% Pool 2 (Mid) - Higher probability
                     const p1 = database.t1.filter(a => !claimed.has(a.id));
                     const p2 = database.t2.filter(a => !claimed.has(a.id));
 
@@ -1425,8 +1545,6 @@
                         }
                     }
                 } else if (userRole === 'TIER3') {
-                    // Random is strictly Tinh Anh II and below (Pool 1 + Pool 2)
-                    // Let's sample 30% Pool 1, 70% Pool 2
                     const p1 = database.t1.filter(a => !claimed.has(a.id));
                     const p2 = database.t2.filter(a => !claimed.has(a.id));
 
@@ -1444,7 +1562,6 @@
                         }
                     }
                 } else if (userRole === 'ADMIN') {
-                    // Admin gets random from ALL pools combined
                     const all = [...database.t1, ...database.t2, ...database.t3].filter(a => !claimed.has(a.id));
                     for (let i = 0; i < qty; i++) {
                         if (all.length > 0) {
@@ -1455,7 +1572,6 @@
                 }
             }
 
-            // Remove nulls/undefineds
             const selectedAccs = poolCandidates.filter(Boolean);
 
             if (selectedAccs.length === 0) {
@@ -1463,7 +1579,6 @@
                 return;
             }
 
-            // Add claimed records to session
             selectedAccs.forEach(acc => {
                 userSession.claimedAccIds.push(acc.id);
             });
@@ -1477,46 +1592,52 @@
             saveUserSession(accessPasscode);
             updateClaimLimitsUi();
 
-            // Render newly claimed cards
             claimResults.innerHTML = selectedAccs.map((a, idx) => getAccountCardHtml(a, idx)).join('');
+
+            // Animate cards in
+            requestAnimationFrame(() => {
+                const cards = claimResults.querySelectorAll('.glass-panel');
+                cards.forEach(card => {
+                    card.classList.add('card-enter');
+                });
+            });
         }
 
-        // Helper to visual stats color for ranks
         function getRankColorStyles(rankStr) {
             const r = rankStr.toLowerCase();
             if (r.includes('thách đấu') || r.includes('đại cao thủ') || r.includes('cao thủ')) {
                 return {
                     border: 'border-rose-500/25',
                     badge: 'bg-rose-500/10 border-rose-500/20 text-rose-400',
-                    glow: 'shadow-[0_0_12px_rgba(244,63,94,0.06)]'
+                    glow: 'shadow-[0_0_16px_rgba(244,63,94,0.06)]'
                 };
             }
             if (r.includes('tinh anh') || r.includes('t.anh')) {
                 return {
                     border: 'border-purple-500/25',
                     badge: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
-                    glow: 'shadow-[0_0_12px_rgba(168,85,247,0.06)]'
+                    glow: 'shadow-[0_0_16px_rgba(168,85,247,0.06)]'
                 };
             }
             if (r.includes('kim cương')) {
                 return {
                     border: 'border-cyan-500/25',
                     badge: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
-                    glow: 'shadow-[0_0_12px_rgba(6,182,212,0.06)]'
+                    glow: 'shadow-[0_0_16px_rgba(6,182,212,0.06)]'
                 };
             }
             if (r.includes('bạch kim')) {
                 return {
                     border: 'border-emerald-500/25',
                     badge: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-                    glow: 'shadow-[0_0_12px_rgba(16,185,129,0.06)]'
+                    glow: 'shadow-[0_0_16px_rgba(16,185,129,0.06)]'
                 };
             }
             if (r.includes('vàng')) {
                 return {
                     border: 'border-amber-500/25',
                     badge: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-                    glow: 'shadow-[0_0_12px_rgba(245,158,11,0.06)]'
+                    glow: 'shadow-[0_0_16px_rgba(245,158,11,0.06)]'
                 };
             }
             return {
@@ -1540,69 +1661,68 @@
             return `<span class="px-2 py-0.5 rounded-full bg-white/5 text-[8px] text-on-surface-variant/40 font-bold border border-white/5 uppercase tracking-wider">${statusStr || 'UNKNOWN'}</span>`;
         }
 
-        // Render detailed card HTML
         function getAccountCardHtml(a, index) {
             const styles = getRankColorStyles(a.rank);
             const statusBadge = getStatusBadge(a.status);
 
             let skinsHtml = '';
             if (a.sssSkins.length > 0) {
-                skinsHtml += a.sssSkins.map(s => `<span class="inline-block text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/20 text-rose-400">${s} (SSS)</span>`).join(' ');
+                skinsHtml += a.sssSkins.map(s => `<span class="inline-block text-[8px] px-1.5 py-0.5 rounded-lg bg-rose-500/15 border border-rose-500/20 text-rose-400">${s} (SSS)</span>`).join(' ');
             }
             if (a.animeSkins.length > 0) {
-                skinsHtml += a.animeSkins.map(s => `<span class="inline-block text-[9px] px-1.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/20 text-pink-400">${s} (Anime)</span>`).join(' ');
+                skinsHtml += a.animeSkins.map(s => `<span class="inline-block text-[8px] px-1.5 py-0.5 rounded-lg bg-pink-500/15 border border-pink-500/20 text-pink-400">${s} (Anime)</span>`).join(' ');
             }
             if (a.ssSkins.length > 0) {
-                skinsHtml += a.ssSkins.map(s => `<span class="inline-block text-[9px] px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/20 text-purple-400">${s} (SS)</span>`).join(' ');
+                skinsHtml += a.ssSkins.map(s => `<span class="inline-block text-[8px] px-1.5 py-0.5 rounded-lg bg-purple-500/15 border border-purple-500/20 text-purple-400">${s} (SS)</span>`).join(' ');
             }
 
             const hasSpecialSkins = (a.ssSkins.length + a.sssSkins.length + a.animeSkins.length) > 0;
 
             return `
-                <div class="glass-panel p-4 rounded-xl border ${styles.border} ${styles.glow} relative flex flex-col space-y-3" style="animation: slideUp 0.4s ease forwards;">
+                <div class="glass-panel p-3 rounded-xl border ${styles.border} ${styles.glow} relative flex flex-col space-y-2.5" style="animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;">
                     <div class="flex justify-between items-start">
-                        <span class="font-data-mono text-[9px] text-primary/30">${a.id}</span>
-                        <div class="flex gap-1.5 items-center">
+                        <span class="font-data-mono text-[8px] text-primary/25">${a.id}</span>
+                        <div class="flex gap-1 items-center">
                             ${statusBadge}
-                            <span class="px-2 py-0.5 rounded-full ${styles.badge} text-[8px] font-bold border uppercase tracking-wider">${a.rank}</span>
+                            <span class="px-2 py-0.5 rounded-full ${styles.badge} text-[7px] font-bold border uppercase tracking-wider">${a.rank}</span>
                         </div>
                     </div>
 
-                    <div class="space-y-2 bg-surface-container-low/40 p-3 rounded-lg border border-primary/5">
-                        <div class="flex items-center justify-between font-data-mono text-xs">
-                            <span class="text-on-surface-variant/40 text-[9px] uppercase tracking-widest">Username</span>
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-primary-fixed-dim select-all truncate max-w-[120px]" id="username-${a.id}">${a.username}</span>
-                                <button onclick="copyToClipboard('${a.username}', this)" class="text-primary/40 hover:text-primary active:scale-75 transition-all">
+                    <div class="space-y-1.5 bg-surface-container-low/40 p-2.5 rounded-xl border border-primary/5">
+                        <div class="flex items-center justify-between font-data-mono text-[10px]">
+                            <span class="text-on-surface-variant/40 text-[8px] uppercase tracking-widest">Username</span>
+                            <div class="flex items-center gap-1">
+                                <span class="text-primary-fixed-dim select-all truncate max-w-[110px]" id="username-${a.id}">${a.username}</span>
+                                <button onclick="copyToClipboard('${a.username}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm">content_copy</span>
                                 </button>
                             </div>
                         </div>
-                        <div class="flex items-center justify-between font-data-mono text-xs pt-2 border-t border-primary/5">
-                            <span class="text-on-surface-variant/40 text-[9px] uppercase tracking-widest">Password</span>
-                            <div class="flex items-center gap-1.5">
+                        <div class="flex items-center justify-between font-data-mono text-[10px] pt-1.5 border-t border-primary/5">
+                            <span class="text-on-surface-variant/40 text-[8px] uppercase tracking-widest">Password</span>
+                            <div class="flex items-center gap-1">
                                 <span class="text-primary-fixed-dim/90 tracking-widest font-bold" id="password-${a.id}">••••••••</span>
-                                <button onclick="togglePasswordVisibility('${a.id}', '${a.password}')" class="text-primary/40 hover:text-primary active:scale-75 transition-all">
+                                <button onclick="togglePasswordVisibility('${a.id}', '${a.password}')" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm" id="eye-${a.id}">visibility_off</span>
                                 </button>
-                                <button onclick="copyToClipboard('${a.password}', this)" class="text-primary/40 hover:text-primary active:scale-75 transition-all">
+                                <button onclick="copyToClipboard('${a.password}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm">content_copy</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 text-[10px] font-data-mono">
-                        <div><span class="text-on-surface-variant/30">NICKNAME:</span> <span class="text-primary-fixed-dim font-bold truncate inline-block max-w-[90px] align-bottom">${a.name}</span></div>
-                        <div class="text-right"><span class="text-on-surface-variant/30">LEVEL:</span> <span class="text-primary-fixed-dim font-bold">${a.level}</span></div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[9px] font-data-mono">
+                        <div><span class="text-on-surface-variant/30">NICK:</span> <span class="text-primary-fixed-dim font-bold truncate inline-block max-w-[80px] align-bottom">${a.name}</span></div>
+                        <div class="text-right"><span class="text-on-surface-variant/30">LV:</span> <span class="text-primary-fixed-dim font-bold">${a.level}</span></div>
                         <div><span class="text-on-surface-variant/30">TƯỚNG:</span> <span class="text-primary-fixed-dim font-bold">${a.champions}</span></div>
                         <div class="text-right"><span class="text-on-surface-variant/30">SKIN:</span> <span class="text-primary-fixed-dim font-bold">${a.skins}</span></div>
                     </div>
 
                     ${hasSpecialSkins ? `
                         <div class="pt-2 border-t border-primary/5 space-y-1">
-                            <span class="block font-data-mono text-[8px] text-primary/40 uppercase tracking-widest">SPECIAL SKINS:</span>
-                            <div class="flex flex-wrap gap-1 max-h-[80px] overflow-y-auto hide-scrollbar pt-1">
+                            <span class="block font-data-mono text-[7px] text-primary/40 uppercase tracking-widest">SPECIAL SKINS:</span>
+                            <div class="flex flex-wrap gap-1 max-h-[80px] overflow-y-auto hide-scrollbar pt-0.5">
                                 ${skinsHtml}
                             </div>
                         </div>
@@ -1611,7 +1731,6 @@
             `;
         }
 
-        // Toggle mask
         const passwordStates = {};
         function togglePasswordVisibility(id, realPassword) {
             const pSpan = document.getElementById(`password-${id}`);
@@ -1629,7 +1748,6 @@
             }
         }
 
-        // Copy to clipboard with toast
         function copyToClipboard(text, btn) {
             const el = document.createElement('textarea');
             el.value = text;
@@ -1645,9 +1763,8 @@
             const toast = document.createElement('div');
             toast.className = 'fixed copied-toast z-[100] bg-primary-fixed-dim text-on-primary px-3 py-1.5 rounded-full font-data-mono text-[9px] font-bold shadow-2xl uppercase tracking-widest left-1/2';
             toast.innerText = 'COPIED';
-
-            const rect = btn.getBoundingClientRect();
-            toast.style.top = `${rect.top - 40}px`;
+            toast.style.bottom = '80px';
+            toast.style.top = 'auto';
             document.body.appendChild(toast);
 
             const originalIcon = btn.innerHTML;
@@ -1659,9 +1776,8 @@
             }, 1200);
         }
 
-
         // ==========================================
-        // TAB 2: LOCAL FILTER CODE IMPLEMENTATIONS
+        // LOCAL FILTER CODE
         // ==========================================
         function processLocalFilterFiles(fileList) {
             let filesRead = 0;
@@ -1692,7 +1808,6 @@
             const lines = text.split('\n');
             filteredLocalAccounts = [];
             let index = 1;
-
             let totalChamps = 0;
             let totalSkins = 0;
 
@@ -1710,14 +1825,13 @@
                 filterStatsPanel.classList.add('hidden');
                 btnDownloadFiltered.classList.add('hidden');
                 localFilterResults.innerHTML = `
-                    <div class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-xs py-10">
+                    <div class="glass-panel p-6 rounded-2xl border border-primary/5 text-center text-on-surface-variant/30 font-data-mono text-[9px] py-8">
                         Phân tích thất bại. Không tìm thấy dòng log hợp lệ.
                     </div>
                 `;
                 return;
             }
 
-            // Update local filter statistics
             filterStatsPanel.classList.remove('hidden');
             btnDownloadFiltered.classList.remove('hidden');
 
@@ -1725,8 +1839,16 @@
             document.getElementById('local-stat-champs').textContent = Math.round(totalChamps / filteredLocalAccounts.length);
             document.getElementById('local-stat-skins').textContent = Math.round(totalSkins / filteredLocalAccounts.length);
 
-            // Render cards
             localFilterResults.innerHTML = filteredLocalAccounts.map((a, idx) => getAccountCardHtml(a, idx)).join('');
+
+            // Animate cards
+            requestAnimationFrame(() => {
+                const cards = localFilterResults.querySelectorAll('.glass-panel');
+                cards.forEach((card, i) => {
+                    card.style.animationDelay = (i * 0.05) + 's';
+                    card.classList.add('card-enter');
+                });
+            });
         }
 
         function downloadFilteredLocalTxt() {
