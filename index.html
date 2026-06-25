@@ -310,7 +310,7 @@
             </div>
         </div>
         <div class="text-center font-data-mono text-[8px] text-on-surface-variant/30">
-            KGVN v2.6.0 // MOBILE SECURE VAULT
+            NEURAL_OS v2.6.0 // MOBILE SECURE VAULT
         </div>
     </section>
 
@@ -322,7 +322,7 @@
                 <div class="flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-primary-fixed-dim text-base">shield</span>
                     <span
-                        class="font-headline-lg-mobile text-xs font-bold text-primary-fixed-dim tracking-wider">HONG IOS</span>
+                        class="font-headline-lg-mobile text-xs font-bold text-primary-fixed-dim tracking-wider">NEURAL_OS</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/5 border border-primary/15 text-[7px] font-bold font-data-mono"
@@ -899,15 +899,15 @@
         }
 
         function setupFileHandlers() {
-            // Khi click vao dropzone, bao iOS dong menu truoc khi mo file picker
+            // Khi click vao dropzone, an webview de file picker iOS hien thi binh thuong
             filterDropzone.addEventListener('click', () => {
                 if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.menuControl) {
-                    // Gui message den iOS de tat menu
-                    window.webkit.messageHandlers.menuControl.postMessage('closeForFilePicker');
-                    // Doi menu tat xong roi moi mo file picker
+                    // An webview (menu van mo), de file picker khong bi de
+                    window.webkit.messageHandlers.menuControl.postMessage('hideForFilePicker');
+                    // Doi webview an xong roi moi mo file picker
                     setTimeout(() => {
                         filterFileInput.click();
-                    }, 350);
+                    }, 200);
                 } else {
                     filterFileInput.click();
                 }
@@ -915,9 +915,9 @@
             filterFileInput.addEventListener('change', (e) => {
                 if (e.target.files.length > 0) {
                     processLocalFilterFiles(e.target.files);
-                    // Bao iOS mo lai menu sau khi da chon file
+                    // Hien lai webview sau khi da chon file xong
                     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.menuControl) {
-                        window.webkit.messageHandlers.menuControl.postMessage('reopen');
+                        window.webkit.messageHandlers.menuControl.postMessage('showAfterFilePicker');
                     }
                 }
             });
