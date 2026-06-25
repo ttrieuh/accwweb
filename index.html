@@ -286,7 +286,7 @@
                     <input type="password" id="passcode-input" placeholder="ENTER ACCESS CODE"
                         class="w-full bg-surface-container-lowest/40 border border-primary/20 rounded-xl px-3 py-2.5 text-center font-data-mono text-[11px] text-primary-fixed-dim focus:outline-none focus:border-primary/60 placeholder:text-on-surface-variant/20 tracking-[0.15em] transition-all duration-300" />
                 </div>
-                <button onclick="handleLogin()"
+                <button type="button" onclick="handleLogin()"
                     class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press font-data-mono text-[11px] font-bold py-2.5 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
                     <span class="material-symbols-outlined text-sm">vpn_key</span>
                     Decrypt Vault
@@ -302,7 +302,7 @@
 
             <!-- iOS Menu auto-login hint -->
             <div id="ios-menu-hint" class="hidden text-center">
-                <button onclick="handleLogin()"
+                <button type="button" onclick="handleLogin()"
                     class="ripple w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 btn-press font-data-mono text-[10px] font-bold py-2.5 rounded-xl transition-all uppercase tracking-widest flex items-center justify-center gap-1.5">
                     <span class="material-symbols-outlined text-xs">phone_iphone</span>
                     Kích hoạt bằng Key thiết bị
@@ -329,7 +329,7 @@
                         id="role-badge">
                         ROLE: UNKNOWN
                     </div>
-                    <button onclick="handleLogout()"
+                    <button type="button" onclick="handleLogout()"
                         class="p-1.5 rounded-xl bg-white/5 border border-white/10 btn-press text-on-surface-variant hover:text-primary-fixed-dim transition-colors">
                         <span class="material-symbols-outlined text-xs block">logout</span>
                     </button>
@@ -341,19 +341,19 @@
         <nav class="bg-surface-container-low/30 backdrop-blur-md border-b border-primary/5 sticky top-[37px] z-40">
             <div class="flex justify-around max-w-lg mx-auto font-data-mono text-[9px] uppercase font-bold tracking-wider relative"
                 id="tab-nav-container">
-                <button id="nav-claim" onclick="switchTab('claim')"
+                <button type="button" id="nav-claim" onclick="switchTab('claim')"
                     class="nav-btn nav-active py-2.5 px-1 flex items-center gap-1.5 transition-colors duration-300">
                     <span class="material-symbols-outlined text-[12px]">local_activity</span> Lấy Acc
                 </button>
-                <button id="nav-filter" onclick="switchTab('filter')"
+                <button type="button" id="nav-filter" onclick="switchTab('filter')"
                     class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
                     <span class="material-symbols-outlined text-[12px]">filter_alt</span> Lọc File
                 </button>
-                <button id="nav-admin" onclick="switchTab('admin')"
+                <button type="button" id="nav-admin" onclick="switchTab('admin')"
                     class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
                     <span class="material-symbols-outlined text-[12px]">admin_panel_settings</span> Admin
                 </button>
-                <button id="nav-profile" onclick="switchTab('profile')"
+                <button type="button" id="nav-profile" onclick="switchTab('profile')"
                     class="nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300">
                     <span class="material-symbols-outlined text-[12px]">account_circle</span> Hồ Sơ
                 </button>
@@ -406,13 +406,13 @@
                         </div>
 
                         <div class="space-y-2 pt-1">
-                            <button onclick="triggerClaim('random')"
+                            <button type="button" onclick="triggerClaim('random')"
                                 class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press py-2.5 px-3 rounded-xl transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
                                 <span class="material-symbols-outlined text-sm">shuffle</span>
                                 Lấy Acc Ngẫu Nhiên
                             </button>
 
-                            <button id="btn-claim-high" onclick="triggerClaim('high')"
+                            <button type="button" id="btn-claim-high" onclick="triggerClaim('high')"
                                 class="ripple w-full hidden bg-rose-500/10 border border-rose-500/30 text-rose-400 btn-press py-2.5 px-3 rounded-xl transition-all font-data-mono text-[11px] font-bold uppercase tracking-wider items-center justify-center gap-1.5">
                                 <span class="material-symbols-outlined text-sm">military_tech</span>
                                 Lấy Acc Rank Cao (7 Ngày/Lần)
@@ -466,7 +466,7 @@
                                 class="w-full h-28 bg-surface-container-lowest/40 border border-primary/15 rounded-xl p-3 font-data-mono text-[9px] text-primary-fixed-dim/90 focus:outline-none focus:border-primary/50 transition-all duration-300"></textarea>
                         </div>
 
-                        <button onclick="handleLocalFilter()"
+                        <button type="button" onclick="handleLocalFilter()"
                             class="ripple w-full bg-primary-fixed-dim/15 border border-primary-fixed-dim/30 text-primary-fixed-dim btn-press font-data-mono text-[10px] font-bold py-3 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-sm">analytics</span>
                             Phân Tích Dữ Liệu
@@ -498,7 +498,7 @@
                         <div class="flex justify-between items-center px-1">
                             <span class="font-data-mono text-[9px] text-primary/50 uppercase tracking-widest">Danh sách lọc
                                 được</span>
-                            <button onclick="downloadFilteredLocalTxt()" id="btn-download-filtered"
+                            <button type="button" onclick="downloadFilteredLocalTxt()" id="btn-download-filtered"
                                 class="hidden font-data-mono text-[8px] text-primary hover:underline flex items-center gap-1 transition-colors">
                                 <span class="material-symbols-outlined text-[10px]">download</span> TẢI USER:PASS
                             </button>
@@ -570,7 +570,7 @@
                             </div>
                         </div>
 
-                        <button onclick="generateEncryptedVault()"
+                        <button type="button" onclick="generateEncryptedVault()"
                             class="ripple w-full bg-rose-500/10 border border-rose-500/30 text-rose-400 btn-press font-data-mono text-[10px] font-bold py-3 rounded-xl transition-all uppercase tracking-wider flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-sm">enhanced_encryption</span>
                             Tải File vault.json.enc Đã Mã Hóa
@@ -616,7 +616,7 @@
                                     <span
                                         class="font-data-mono text-[10px] text-primary-fixed-dim select-all truncate max-w-[150px]"
                                         id="profile-key">---</span>
-                                    <button
+                                    <button type="button"
                                         onclick="copyToClipboard(document.getElementById('profile-key').innerText, this)"
                                         class="text-primary/40 hover:text-primary btn-press transition-all">
                                         <span class="material-symbols-outlined text-sm">content_copy</span>
@@ -631,7 +631,7 @@
                                     <span
                                         class="font-data-mono text-[9px] text-on-surface-variant/60 select-all truncate max-w-[170px]"
                                         id="profile-udid">---</span>
-                                    <button
+                                    <button type="button"
                                         onclick="copyToClipboard(document.getElementById('profile-udid').innerText, this)"
                                         class="text-primary/40 hover:text-primary btn-press transition-all">
                                         <span class="material-symbols-outlined text-sm">content_copy</span>
@@ -779,7 +779,13 @@
             const cachedPass = sessionStorage.getItem('neural_vault_auth');
             if (cachedPass) {
                 passcodeInput.value = cachedPass;
-                handleLogin();
+                // Prevent auto-login loop – clear cache on failure
+                try {
+                    handleLogin();
+                } catch (e) {
+                    sessionStorage.removeItem('neural_vault_auth');
+                    console.error('Auto-login failed:', e);
+                }
             }
         });
 
@@ -1032,6 +1038,7 @@
 
         // Update sliding tab indicator
         function updateTabIndicator(tabName) {
+            if (!tabIndicator) return;
             const tabOrder = ['claim', 'filter', 'admin', 'profile'];
             const idx = tabOrder.indexOf(tabName);
             if (idx === -1) return;
@@ -1643,7 +1650,7 @@
                             <span class="text-on-surface-variant/40 text-[8px] uppercase tracking-widest">Username</span>
                             <div class="flex items-center gap-1">
                                 <span class="text-primary-fixed-dim select-all truncate max-w-[110px]" id="username-${a.id}">${a.username}</span>
-                                <button onclick="copyToClipboard('${a.username}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
+                                <button type="button" onclick="copyToClipboard('${a.username}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm">content_copy</span>
                                 </button>
                             </div>
@@ -1652,10 +1659,10 @@
                             <span class="text-on-surface-variant/40 text-[8px] uppercase tracking-widest">Password</span>
                             <div class="flex items-center gap-1">
                                 <span class="text-primary-fixed-dim/90 tracking-widest font-bold" id="password-${a.id}">••••••••</span>
-                                <button onclick="togglePasswordVisibility('${a.id}', '${a.password}')" class="text-primary/40 hover:text-primary btn-press transition-all">
+                                <button type="button" onclick="togglePasswordVisibility('${a.id}', '${a.password}')" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm" id="eye-${a.id}">visibility_off</span>
                                 </button>
-                                <button onclick="copyToClipboard('${a.password}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
+                                <button type="button" onclick="copyToClipboard('${a.password}', this)" class="text-primary/40 hover:text-primary btn-press transition-all">
                                     <span class="material-symbols-outlined text-sm">content_copy</span>
                                 </button>
                             </div>
