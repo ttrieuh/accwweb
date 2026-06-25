@@ -764,9 +764,6 @@
         };
         const tabIndicator = document.getElementById('tab-indicator');
 
-        let currentTab = 'claim';
-        let isSwitching = false;
-
         // On init
         window.addEventListener('DOMContentLoaded', () => {
             parseDeviceProfileFromURL();
@@ -1002,11 +999,9 @@
             return account;
         }
 
-        // Animated tab switching
+        // Dynamic view tab switcher
         function switchTab(tabName) {
-            if (isSwitching) return;
-
-            // Access rules
+            // Apply access rules
             if (tabName === 'filter' && (userRole === 'TIER1')) {
                 alert('Quyền cấp 1 không được phép truy cập chức năng Lọc File.');
                 return;
@@ -1016,65 +1011,22 @@
                 return;
             }
 
+            // Render profile data when switching to profile tab
             if (tabName === 'profile') {
                 renderProfileTab();
             }
 
-            if (currentTab === tabName) return;
-
-            isSwitching = true;
-            const oldTab = currentTab;
-            const oldSection = tabs[oldTab];
-            const newSection = tabs[tabName];
-
             // Update tab indicator position
             updateTabIndicator(tabName);
 
-            // Update nav button styles
-            for (const [name, btn] of Object.entries(navBtns)) {
+            for (const [name, sec] of Object.entries(tabs)) {
                 if (name === tabName) {
-                    btn.classList.add('nav-active');
-                    btn.classList.remove('text-on-surface-variant/50');
+                    sec.classList.remove('hidden');
+                    navBtns[name].className = 'nav-btn nav-active py-2.5 px-1 flex items-center gap-1.5 transition-colors duration-300';
                 } else {
-                    btn.classList.remove('nav-active');
-                    btn.classList.add('text-on-surface-variant/50');
+                    sec.classList.add('hidden');
+                    navBtns[name].className = 'nav-btn py-2.5 px-1 flex items-center gap-1.5 text-on-surface-variant/50 transition-colors duration-300';
                 }
-            }
-
-            // Animate: leave old tab
-            if (oldSection) {
-                oldSection.classList.remove('active');
-                oldSection.classList.add('leaving');
-
-                setTimeout(() => {
-                    oldSection.classList.add('hidden');
-                    oldSection.classList.remove('leaving');
-
-                    // Enter new tab
-                    newSection.classList.remove('hidden');
-                    newSection.classList.add('entering');
-
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            newSection.classList.remove('entering');
-                            newSection.classList.add('active');
-                            currentTab = tabName;
-                            isSwitching = false;
-                        });
-                    });
-                }, 200);
-            } else {
-                // First time or section missing
-                newSection.classList.remove('hidden');
-                newSection.classList.add('entering');
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        newSection.classList.remove('entering');
-                        newSection.classList.add('active');
-                        currentTab = tabName;
-                        isSwitching = false;
-                    });
-                });
             }
         }
 
@@ -1396,15 +1348,13 @@
             document.getElementById('adm-t3-cnt').textContent = database.t3.length;
 
             updateClaimLimitsUi();
-            // Initialize first tab with animation
-            tabs.claim.classList.add('active');
-            updateTabIndicator('claim');
-            currentTab = 'claim';
+            switchTab('claim');
         }
 
         function handleLogout() {
             sessionStorage.removeItem('neural_vault_auth');
             accessPasscode = '';
+            currentSession = null;
             loginWall.classList.remove('hidden');
             mainApp.classList.add('hidden');
             passcodeInput.value = '';
